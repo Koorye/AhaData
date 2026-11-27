@@ -73,6 +73,9 @@ export const HERO = {
     right: { en: 'Real robot · Physical', zh: '真机 · 物理' } satisfies Bi,
     center: { en: 'One clock', zh: '一个时钟' } satisfies Bi,
   },
+  intent: { en: 'Human intent', zh: '人类意图' } satisfies Bi,
+  action: { en: 'Robot action', zh: '机器人动作' } satisfies Bi,
+  protocol: { en: 'One protocol', zh: '一套协议' } satisfies Bi,
   ends: {
     human: {
       index: '01',
@@ -133,15 +136,6 @@ export interface CorpusFigure {
   meta: string
 }
 
-export interface CorpusPlate {
-  logo: string
-  logoAlt: string
-  label: Bi
-  big: string
-  small: Bi
-  rows: Bi[]
-}
-
 export interface CorpusBase {
   id: string
   variant: 'human' | 'robot'
@@ -160,7 +154,7 @@ export interface HumanCorpus extends CorpusBase {
 
 export interface RobotCorpus extends CorpusBase {
   variant: 'robot'
-  plate: CorpusPlate
+  src: string
 }
 
 export const HUMAN_COIN = {
@@ -186,16 +180,16 @@ export const HUMAN_COIN = {
   ],
   figure: {
     alt: {
-      en: 'HumanCOIN cover: a grid of first-person manipulation stills around the dataset wordmark',
-      zh: 'HumanCOIN 封面：第一人称操作画面组成的网格与数据集字标',
+      en: 'HumanCOIN cover: L1 gaze, L2 sEMG and L3 EEG traces beside the HumanCOIN rig and scene grid',
+      zh: 'HumanCOIN 封面：L1 gaze、L2 sEMG、L3 EEG 信号与采集设备、场景网格',
     },
     caption: {
-      en: 'Fig. 01 — First-person stills from the release',
-      zh: '图 01 — 发布数据中的第一人称画面',
+      en: 'Fig. 01 — Three intent tiers, one recording',
+      zh: '图 01 — 三层意图信号，同一次采集',
     },
     meta: '12,500 h · L1–L3',
   },
-  src: 'img/humancoin-cover.jpg',
+  src: 'img/humancoin-diagram.webp',
 } satisfies HumanCorpus
 
 export const ROBO_COIN = {
@@ -219,24 +213,17 @@ export const ROBO_COIN = {
     { label: { en: 'GitHub', zh: 'GitHub' }, href: SITE.robocoinRepo, external: true },
   ],
   figure: {
-    alt: { en: 'RoboCOIN wordmark on a pale plate', zh: '浅色版面上的 RoboCOIN 字标' },
-    caption: {
-      en: 'Fig. 02 — One dot per 1,000 trajectories',
-      zh: '图 02 — 每个点代表 1,000 条轨迹',
+    alt: {
+      en: 'RoboCOIN cover: 15 bimanual embodiments and 180K+ real-world trajectories across home, kitchen and industrial scenes',
+      zh: 'RoboCOIN 封面：15 个双臂本体，以及家庭、厨房、工业场景中的 180K+ 真实轨迹',
     },
-    meta: 'RoboCOIN · 2025',
+    caption: {
+      en: 'Fig. 02 — 15 embodiments · 421 tasks',
+      zh: '图 02 — 15 个本体 · 421 个任务',
+    },
+    meta: 'RoboCOIN · 2026',
   },
-  plate: {
-    logo: 'img/robocoin-ink.png',
-    logoAlt: 'RoboCOIN',
-    label: { en: 'Multi-embodiment · open source', zh: '多本体 · 开源' },
-    big: '180,000+',
-    small: { en: 'real-world trajectories', zh: '真实轨迹' },
-    rows: [
-      { en: '15 platforms', zh: '15 个平台' },
-      { en: '16 scenarios', zh: '16 个场景' },
-    ],
-  },
+  src: 'img/robocoin-grid.webp',
 } satisfies RobotCorpus
 
 export const CORPORA = [HUMAN_COIN, ROBO_COIN]

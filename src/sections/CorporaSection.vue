@@ -3,7 +3,6 @@ import { DATA_HEAD, HUMAN_COIN, ROBO_COIN } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 import SectionHead from '@/components/SectionHead.vue'
 import CorpusText from '@/components/CorpusText.vue'
-import RobotPlate from '@/components/RobotPlate.vue'
 
 const { t } = useI18n()
 </script>
@@ -20,8 +19,8 @@ const { t } = useI18n()
             <img
               :src="HUMAN_COIN.src"
               :alt="t(HUMAN_COIN.figure.alt)"
-              width="1200"
-              height="630"
+              width="2071"
+              height="747"
               loading="lazy"
             />
           </div>
@@ -34,7 +33,15 @@ const { t } = useI18n()
 
       <article v-reveal class="corpus corpus--reverse">
         <figure class="corpus__figure">
-          <RobotPlate :plate="ROBO_COIN.plate" />
+          <div class="corpus__img">
+            <img
+              :src="ROBO_COIN.src"
+              :alt="t(ROBO_COIN.figure.alt)"
+              width="2017"
+              height="723"
+              loading="lazy"
+            />
+          </div>
           <figcaption>
             <span>{{ t(ROBO_COIN.figure.caption) }}</span>
             <span>{{ ROBO_COIN.figure.meta }}</span>
@@ -53,7 +60,7 @@ const { t } = useI18n()
 
 .corpus {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   gap: clamp(1.75rem, 5vw, 4.25rem);
   align-items: center;
   padding-block: clamp(2.1rem, 4.5vw, 3.25rem);
@@ -71,21 +78,19 @@ const { t } = useI18n()
 
 .corpus__img {
   overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-lg);
   background: var(--surface);
 }
 
 .corpus__img img {
   width: 100%;
-  aspect-ratio: 1200 / 630;
+  aspect-ratio: 2.75 / 1;
   object-fit: cover;
   filter: var(--cover-filter);
-  transition: transform var(--dur-4) var(--ease);
+  transition: filter var(--dur-3) var(--ease);
 }
 
 .corpus:hover .corpus__img img {
-  transform: scale(1.015);
+  filter: none;
 }
 
 figcaption {
@@ -120,12 +125,6 @@ figcaption {
   }
   .corpus--reverse .corpus__figure {
     order: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .corpus:hover .corpus__img img {
-    transform: none;
   }
 }
 </style>

@@ -11,7 +11,7 @@
 Hero       A team for human and robot data.
            The group · Guocai Yao / Shihan Wu
            Human · Physiological  ←→  Real robot · Physical
-           悬停一侧，展开项目影片；另一侧退后，轴线端点放大
+           双联静帧 + Human intent → One protocol → Robot action 桥接线
 01 Data    HumanCOIN / RoboCOIN 两张详细卡
 02 Impact  RoboCOIN / HumanCOIN 下载趋势 + 登记地图 + VLA / WAM / WM / Benchmark 精选 + 完整清单
 04 Member  两位负责人（无头像）
@@ -163,17 +163,17 @@ pnpm build
 - 完整清单 `/usage/` 不再按 training / base / fine-tune / benchmark 分角色；只按 VLA / WAM / World models / Benchmarks / Other 分方向。
 - 地图展示全部 63 个国家/地区点；点的大小按登记数缩放，hover 时显示国家代号和登记数。
 - 外链已核对：HumanCOIN / RoboCOIN / DataManager / arXiv / GitHub / BAAI / HumanCOIN-Collect 均 200。
-- 预览图：`preview.png`（整页）、`preview-top.png`（团队封面）、`preview-hover.png`（HumanCOIN hover 影片）、`preview-data.png`（浅色 plate 与按钮）、`preview-impact.png`（影响章节：下载趋势 + 地图 + 四方向精选）、`preview-usage.png`（完整使用清单）、`preview-member.png`（成员）、`preview-partners.png`（合作 logo 网格）、`preview-footer.png`（页脚）、`preview-dark.png`（深色）。
+- 预览图：`preview.png`（整页）、`preview-top.png`（团队封面）、`preview-hover.png`（HumanCOIN hover 影片）、`preview-data.png`（01 Data 的两张说明图与按钮）、`preview-impact.png`（影响章节：下载趋势 + 地图 + 四方向精选）、`preview-usage.png`（完整使用清单）、`preview-member.png`（成员）、`preview-partners.png`（合作 logo 网格）、`preview-footer.png`（页脚）、`preview-dark.png`（深色）。
 
 ## 设计说明
 
 - 颜色、字号、间距、圆角、动效时长全部来自 `tokens.css`；强调色是低饱和雾蓝 / 灰青 / 燕麦，不使用深蓝、深青或深棕金；深色只换颜色 token，不换布局。
-- 避免深色块：主按钮改为浅雾蓝底 + 墨字；RoboCOIN plate 改为浅纸底 + 深色字标；Hero hover 影片用浅纸遮罩 + 墨字。深色只保留正文、BAAI 标志和第三方品牌/影像素材。
+- 避免深色块：主按钮改为浅雾蓝底 + 墨字；Hero 的双联影像保持原始素材，但用低饱和滤镜压向纸面；文字放在图片外的纸面上，不再用深色遮罩。深色只保留正文、BAAI 标志和第三方品牌/影像素材。
 - 封面先给团队身份，再给数据轴：团队条和 Member 入口解决“点进来不像团队页”的问题；轴仍是团队工作的证据。
 - 章节眉标 `01 / 数据`、细线分隔、无头像成员卡，都是 HumanCOIN 的语法。
 - 未发布项不假装成已完成；首页保留四节（Data / Impact / Member / Partners），Works 已移除，不再有 Contact。
 - Hero 加一层冷色渐变（雾蓝→灰青→纸白），只在开头出现，到 Data 之前淡出；深色模式对应更淡的雾蓝/灰青。
-- Hero 两栏在 hover / focus 时展开成 muted loop 数据影片：HumanCOIN 用 L3 左侧视角片段，RoboCOIN 用 overview 片段；影片绝对定位填充面板，不改变 hover 时布局；preload=none，离开即暂停；减少动效时只显示 poster；≤900px 不加载影片。
+- Hero 是 HumanCOIN / RoboCOIN 的双联静帧，中间用 `Human intent → One protocol → Robot action` 的桥接线把两张图连成一套系统；左侧第一人称操作，右侧真机。hover / focus 时在对应图片内播放 muted film，另一侧和桥接标签退后。影片预加载为 none，离开暂停；减少动效时只显示静帧；窄屏叠为上下两张，桥接线保留。
 - Impact 是连续的 hairline 指标带：左上两条累计下载趋势、右上世界 dot map（63 个国家/地区点，hover 显示代号和登记数）；下方三列 VLA / WAM / World models+Benchmarks（彩色 logo + 工作名 + 单位），底部是左侧的纯文字完整清单链接；无引用图表、无卡片边框。
 - Partners 是 Universities → Companies 的 logo 网格，一排四个，名字在 logo 右侧；Works 章节已移除。
 - Masthead 是全宽 header，左右各 48px gutter；品牌与章节链接靠左，GitHub / 主题 / 语言靠右，与 HumanCOIN 的导航对齐。

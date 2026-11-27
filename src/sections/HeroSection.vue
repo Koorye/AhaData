@@ -1,11 +1,9 @@
 <script setup lang="ts">
 /**
- * The cover is an axis.
+ * The cover is a diptych.
  *
- * HumanCOIN and RoboCOIN are the two ends of one measurement: the
- * physiological side of a person acting, and the physical side of real robots.
- * The axis, the two end labels and the paired panels are the whole argument;
- * hovering one end dims the other, the way a comparison should.
+ * Two stills, one for each corpus. The films are revealed on hover; the
+ * typography stays quiet and lets the images carry the contrast.
  */
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { HERO } from '@/content'
@@ -76,41 +74,42 @@ onBeforeUnmount(() => {
 
       <div
         v-reveal="160"
-        class="compare"
+        class="cover"
         :class="{ 'is-human': side === 'human', 'is-robot': side === 'robot' }"
         @mouseleave="deactivate"
       >
-        <div class="compare__labels">
-          <span class="compare__label compare__label--human">{{ t(HERO.axis.left) }}</span>
-          <span class="compare__label compare__label--robot">{{ t(HERO.axis.right) }}</span>
+        <div class="bridge">
+          <span class="bridge__side bridge__side--human">
+            <span class="bridge__index">{{ human.index }}</span>
+            <span>{{ t(HERO.intent) }}</span>
+          </span>
+          <span class="bridge__rail" aria-hidden="true" />
+          <span class="bridge__core">
+            <span class="bridge__diamond" aria-hidden="true" />
+            <span>{{ t(HERO.protocol) }}</span>
+          </span>
+          <span class="bridge__rail" aria-hidden="true" />
+          <span class="bridge__side bridge__side--robot">
+            <span>{{ t(HERO.action) }}</span>
+            <span class="bridge__index">{{ robot.index }}</span>
+          </span>
         </div>
 
-        <div class="axis">
-          <span class="axis__line" aria-hidden="true" />
-          <span class="axis__dot axis__dot--human" aria-hidden="true" />
-          <span class="axis__dot axis__dot--robot" aria-hidden="true" />
-          <span class="axis__label">{{ t(HERO.axis.center) }}</span>
-        </div>
-
-        <div class="compare__panels">
+        <div class="plates">
           <a
-            class="panel panel--human"
+            class="plate plate--human"
             :href="human.href"
             target="_blank"
             rel="noopener noreferrer"
             @mouseenter="activate('human')"
-            @mouseleave="deactivate"
             @focus="activate('human')"
             @blur="deactivate"
           >
-            <span
-              class="panel__media"
-              aria-hidden="true"
-              :style="{ backgroundImage: `url(${human.media.poster})` }"
-            >
+            <span class="plate__media">
+              <img class="plate__still" :src="human.media.poster" :alt="human.name" />
               <video
                 ref="humanVideo"
-                class="panel__video"
+                class="plate__video"
                 :src="human.media.src"
                 :poster="human.media.poster"
                 muted
@@ -120,44 +119,36 @@ onBeforeUnmount(() => {
                 tabindex="-1"
                 aria-hidden="true"
               />
-              <span class="panel__scrim" />
             </span>
 
-            <span class="panel__content">
-              <span class="panel__top">
-                <span class="panel__index">{{ human.index }}</span>
-                <span class="panel__name">{{ human.name }}</span>
-                <span class="panel__stat">{{ human.stat }}</span>
+            <span class="plate__body">
+              <span class="plate__kind">
+                <span>{{ human.index }}</span>
+                <span>{{ t(HERO.axis.left) }}</span>
               </span>
-              <span class="panel__note">{{ t(human.note) }}</span>
-              <span class="panel__link">{{ t(HERO.visit) }} <span aria-hidden="true">↗</span></span>
-            </span>
-
-            <span class="panel__play" aria-hidden="true" />
-            <span class="panel__hint" aria-hidden="true">{{ t(HERO.hoverHint) }}</span>
-            <span class="panel__film" aria-hidden="true">
-              <span class="panel__pulse" />{{ t(HERO.filmLabel) }}
+              <span class="plate__line">
+                <span class="plate__name">{{ human.name }}</span>
+                <span class="plate__stat">{{ human.stat }}</span>
+              </span>
+              <span class="plate__note">{{ t(human.note) }}</span>
+              <span class="plate__action">{{ t(HERO.visit) }} <span aria-hidden="true">↗</span></span>
             </span>
           </a>
 
           <a
-            class="panel panel--robot"
+            class="plate plate--robot"
             :href="robot.href"
             target="_blank"
             rel="noopener noreferrer"
             @mouseenter="activate('robot')"
-            @mouseleave="deactivate"
             @focus="activate('robot')"
             @blur="deactivate"
           >
-            <span
-              class="panel__media"
-              aria-hidden="true"
-              :style="{ backgroundImage: `url(${robot.media.poster})` }"
-            >
+            <span class="plate__media">
+              <img class="plate__still" :src="robot.media.poster" :alt="robot.name" />
               <video
                 ref="robotVideo"
-                class="panel__video"
+                class="plate__video"
                 :src="robot.media.src"
                 :poster="robot.media.poster"
                 muted
@@ -167,33 +158,31 @@ onBeforeUnmount(() => {
                 tabindex="-1"
                 aria-hidden="true"
               />
-              <span class="panel__scrim" />
             </span>
 
-            <span class="panel__content">
-              <span class="panel__top">
-                <span class="panel__index">{{ robot.index }}</span>
-                <span class="panel__name">{{ robot.name }}</span>
-                <span class="panel__stat">{{ robot.stat }}</span>
+            <span class="plate__body">
+              <span class="plate__kind">
+                <span>{{ robot.index }}</span>
+                <span>{{ t(HERO.axis.right) }}</span>
               </span>
-              <span class="panel__note">{{ t(robot.note) }}</span>
-              <span class="panel__link">{{ t(HERO.visit) }} <span aria-hidden="true">↗</span></span>
-            </span>
-
-            <span class="panel__play" aria-hidden="true" />
-            <span class="panel__hint" aria-hidden="true">{{ t(HERO.hoverHint) }}</span>
-            <span class="panel__film" aria-hidden="true">
-              <span class="panel__pulse" />{{ t(HERO.filmLabel) }}
+              <span class="plate__line">
+                <span class="plate__name">{{ robot.name }}</span>
+                <span class="plate__stat">{{ robot.stat }}</span>
+              </span>
+              <span class="plate__note">{{ t(robot.note) }}</span>
+              <span class="plate__action">{{ t(HERO.visit) }} <span aria-hidden="true">↗</span></span>
             </span>
           </a>
         </div>
 
-        <p class="compare__philosophy">{{ t(HERO.philosophy) }}</p>
+        <div class="cover__foot">
+          <span class="cover__hint">{{ t(HERO.hoverHint) }}</span>
+          <span class="cover__philosophy">{{ t(HERO.philosophy) }}</span>
+        </div>
       </div>
     </div>
   </section>
 </template>
-
 <style scoped>
 .hero {
   background: var(--hero-gradient);
@@ -226,385 +215,283 @@ onBeforeUnmount(() => {
   color: var(--ink-soft);
 }
 
-.compare {
-  margin-top: clamp(2.1rem, 3.6vw, 2.9rem);
+.cover {
+  margin-top: clamp(2rem, 3.4vw, 2.7rem);
 }
 
-.compare__labels {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-family: var(--ff-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.compare__label {
-  transition: opacity var(--dur-2) var(--ease);
-}
-
-.compare__label--human {
-  color: var(--c-blue);
-}
-
-.compare__label--robot {
-  color: var(--c-teal);
-}
-
-.axis {
-  position: relative;
-  height: 1px;
-  margin-top: 1rem;
-  background: linear-gradient(
-    90deg,
-    var(--c-blue) 0%,
-    var(--axis-line) 22%,
-    var(--axis-line) 78%,
-    var(--c-teal) 100%
-  );
-}
-
-.axis__dot {
-  position: absolute;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: transform var(--dur-2) var(--ease);
-}
-
-.axis__dot--human {
-  left: 0;
-  background: var(--c-blue);
-}
-
-.axis__dot--robot {
-  left: 100%;
-  background: var(--c-teal);
-}
-
-.axis__label {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0 0.65rem;
-  background: var(--paper);
-  transform: translate(-50%, -50%);
-  font-family: var(--ff-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-  white-space: nowrap;
-}
-
-.axis__label::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border: 1px solid var(--ink);
-  background: var(--paper);
-  transform: rotate(45deg);
-}
-
-.compare__panels {
+.plates {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.6vw, 2.1rem);
 }
 
-.panel {
-  position: relative;
+.plate {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  overflow: hidden;
-  padding: 1.5rem 0 1.65rem;
+  color: var(--ink);
   transition: opacity var(--dur-3) var(--ease);
 }
 
-.panel--human {
-  padding-right: clamp(1.5rem, 4vw, 3.75rem);
-}
-
-.panel--robot {
-  padding-left: clamp(1.5rem, 4vw, 3.75rem);
-  border-left: 1px solid var(--line);
-}
-
-.panel__top {
+.bridge {
   display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
+  align-items: center;
+  gap: clamp(0.65rem, 1.5vw, 1.1rem);
+  margin-bottom: clamp(0.8rem, 1.4vw, 1.1rem);
 }
 
-.panel__index {
+.bridge__side {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 0.45rem;
   font-family: var(--ff-mono);
-  font-size: 0.55rem;
-  letter-spacing: 0.1em;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bridge__side--human {
+  color: var(--c-blue);
+}
+
+.bridge__side--robot {
+  color: var(--c-teal);
+}
+
+.bridge__index {
+  font-size: 0.44rem;
   color: var(--ink-mute);
 }
 
-.panel__name {
-  font-family: var(--ff-display);
-  font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.7rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: var(--ink);
-  transition: color var(--dur-2) var(--ease);
+.bridge__rail {
+  position: relative;
+  flex: 1;
+  min-width: 10px;
+  height: 1px;
+  opacity: 0.65;
 }
 
-.panel__stat {
-  margin-left: auto;
-  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.32rem);
+.bridge__side--human + .bridge__rail {
+  background: linear-gradient(90deg, var(--c-blue), var(--line));
+}
+
+.bridge__core + .bridge__rail {
+  background: linear-gradient(90deg, var(--line), var(--c-teal));
+}
+
+.bridge__rail::after {
+  position: absolute;
+  top: -3px;
+  right: -1px;
+  width: 0;
+  height: 0;
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+  border-left: 5px solid var(--line-strong);
+  content: '';
+}
+
+.bridge__core {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--ff-display);
+  font-size: clamp(0.9rem, 0.82rem + 0.3vw, 1.05rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--ink);
-  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.panel__note {
-  margin-top: 0.55rem;
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: var(--ink-soft);
+.bridge__diamond {
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--ink-mute);
+  transform: rotate(45deg);
 }
 
-.panel__content {
+.plate__media {
   position: relative;
-  z-index: 2;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+  display: block;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  isolation: isolate;
 }
 
-.panel__link {
-  margin-top: auto;
-  padding-top: 1.1rem;
+.plate__still,
+.plate__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plate__still {
+  z-index: 0;
+  opacity: 0.84;
+  filter: saturate(0.88) contrast(0.95) brightness(1.06);
+  transition: transform var(--dur-4) var(--ease), opacity var(--dur-3) var(--ease), filter var(--dur-3) var(--ease);
+}
+
+.plate__video {
+  z-index: 1;
+  opacity: 0;
+  filter: saturate(0.95) contrast(0.94) brightness(1.14);
+  transition: opacity var(--dur-3) var(--ease);
+}
+
+.plate:hover .plate__still,
+.plate:focus-visible .plate__still {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.cover.is-human .plate--human .plate__video,
+.cover.is-robot .plate--robot .plate__video {
+  opacity: 1;
+}
+
+.plate__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 0.9rem;
+}
+
+.plate__kind {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--ff-mono);
+  font-size: 0.46rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.plate__kind span:first-child {
+  color: var(--ink-mute);
+}
+
+.plate--human .plate__kind span:last-child {
+  color: var(--c-blue);
+}
+
+.plate--robot .plate__kind span:last-child {
+  color: var(--c-teal);
+}
+
+.plate__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.plate__name {
+  font-family: var(--ff-display);
+  font-size: clamp(1.2rem, 1rem + 0.55vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.plate__stat {
+  font-family: var(--ff-display);
+  font-size: clamp(1.35rem, 1.05rem + 0.9vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.plate__note {
+  margin-top: 0.55rem;
   font-family: var(--ff-mono);
   font-size: 0.55rem;
-  letter-spacing: 0.14em;
+  line-height: 1.55;
+  letter-spacing: 0.035em;
   text-transform: uppercase;
   color: var(--ink-mute);
 }
 
-.panel__link span {
+.plate__action {
   display: inline-block;
+  margin-top: 0.8rem;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--ff-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.plate__action span {
+  display: inline-block;
+  color: var(--ink-mute);
   transition: transform var(--dur-2) var(--ease);
 }
 
-.panel:hover .panel__link span,
-.panel:focus-visible .panel__link span {
+.plate:hover .plate__action,
+.plate:focus-visible .plate__action {
+  color: var(--ink);
+  border-color: var(--ink-mute);
+}
+
+.plate:hover .plate__action span,
+.plate:focus-visible .plate__action span {
   transform: translate(2px, -2px);
 }
 
-/* The comparison itself: one end comes forward, the other recedes. */
-.compare.is-human .panel--robot,
-.compare.is-robot .panel--human {
+.cover.is-human .plate--robot,
+.cover.is-robot .plate--human {
+  opacity: 0.56;
+}
+
+.cover.is-human .bridge__side--robot,
+.cover.is-robot .bridge__side--human {
   opacity: 0.35;
 }
 
-.compare.is-human .compare__label--robot,
-.compare.is-robot .compare__label--human {
-  opacity: 0.35;
+.bridge__side {
+  transition: opacity var(--dur-2) var(--ease);
 }
 
-.compare.is-human .axis__dot--human {
-  transform: translate(-50%, -50%) scale(1.7);
-}
-
-.compare.is-robot .axis__dot--robot {
-  transform: translate(-50%, -50%) scale(1.7);
-}
-
-.compare__philosophy {
+.cover__foot {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  margin-top: 1.6rem;
-  padding-top: 1rem;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.15rem;
+  padding-top: 0.7rem;
   border-top: 1px solid var(--line);
   font-family: var(--ff-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.13em;
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-mute);
 }
 
-.compare__philosophy::before {
-  content: '';
+.cover__philosophy::before {
+  display: inline-block;
   width: 18px;
   height: 1px;
-  flex: none;
+  margin-right: 0.55rem;
+  vertical-align: middle;
   background: var(--line-strong);
-}
-
-/* Hover film: a short muted loop from each project page. */
-.panel__media,
-.panel__play,
-.panel__hint,
-.panel__film {
-  display: none;
-}
-
-@media (min-width: 901px) {
-  .panel {
-    min-height: clamp(210px, 16vw, 240px);
-  }
-
-  .panel__media {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    display: block;
-    overflow: hidden;
-    background-position: center;
-    background-size: cover;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s var(--ease), clip-path 0.75s var(--ease);
-  }
-
-  .panel--human .panel__media {
-    clip-path: inset(0 100% 0 0);
-  }
-
-  .panel--robot .panel__media {
-    clip-path: inset(0 0 0 100%);
-  }
-
-  .panel__video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: saturate(0.55) contrast(0.9) brightness(1.15);
-    transform: scale(1.02);
-    transition: transform 7s linear;
-  }
-
-  .panel__scrim {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background:
-      linear-gradient(90deg, rgba(250, 252, 254, 0.93) 0%, rgba(250, 252, 254, 0.78) 58%, rgba(250, 252, 254, 0.44) 100%),
-      linear-gradient(0deg, rgba(250, 252, 254, 0.58), transparent 62%);
-  }
-
-  .panel__play {
-    position: absolute;
-    top: 56%;
-    right: clamp(1.6rem, 4vw, 3rem);
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    border: 1px solid var(--line-strong);
-    border-radius: 50%;
-    opacity: 0.7;
-    pointer-events: none;
-    transition: opacity 0.25s var(--ease);
-  }
-
-  .panel__play::after {
-    content: '';
-    width: 0;
-    height: 0;
-    margin-left: 3px;
-    border-top: 6px solid transparent;
-    border-bottom: 6px solid transparent;
-    border-left: 9px solid var(--ink-soft);
-  }
-
-  .panel__hint,
-  .panel__film {
-    position: absolute;
-    right: clamp(1rem, 2vw, 1.4rem);
-    bottom: 1.55rem;
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--ff-mono);
-    font-size: 0.5rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    pointer-events: none;
-    transition: opacity 0.25s var(--ease);
-  }
-
-  .panel__hint {
-    color: var(--ink-soft);
-  }
-
-  .panel__hint::before {
-    content: '▷';
-    font-size: 0.55rem;
-  }
-
-  .panel__film {
-    color: var(--ink-soft);
-    opacity: 0;
-  }
-
-  .panel__pulse {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--c-teal);
-    animation: film-pulse 1.8s ease-in-out infinite;
-  }
-
-  .panel__index,
-  .panel__stat,
-  .panel__note,
-  .panel__link {
-    transition: color 0.35s var(--ease);
-  }
-
-  .compare.is-human .panel--human .panel__media,
-  .compare.is-robot .panel--robot .panel__media {
-    opacity: 1;
-    clip-path: inset(0);
-  }
-
-  .compare.is-human .panel--human .panel__video,
-  .compare.is-robot .panel--robot .panel__video {
-    transform: scale(1.06);
-  }
-
-  .compare.is-human .panel--human .panel__play,
-  .compare.is-robot .panel--robot .panel__play,
-  .compare.is-human .panel--human .panel__hint,
-  .compare.is-robot .panel--robot .panel__hint {
-    opacity: 0;
-  }
-
-  .compare.is-human .panel--human .panel__film,
-  .compare.is-robot .panel--robot .panel__film {
-    opacity: 1;
-  }
-
-}
-
-@keyframes film-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.35;
-    transform: scale(0.78);
-  }
+  content: '';
 }
 
 @media (max-width: 900px) {
@@ -616,75 +503,70 @@ onBeforeUnmount(() => {
   .hero__title {
     max-width: none;
   }
-
-  .compare__panels {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .panel--human {
-    padding-right: 0;
-  }
-
-  .panel--robot {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
 }
 
-@media (max-width: 640px) {
-  .hero__title {
-    font-size: 2.35rem;
+@media (max-width: 760px) {
+  .plates {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
   }
 
-  .panel__top {
-    flex-wrap: wrap;
-    gap: 0.35rem 0.65rem;
+  .bridge {
+    gap: 0.5rem;
   }
 
-  .panel__stat {
-    margin-left: 0;
-    width: 100%;
-  }
-
-  .compare__labels {
-    font-size: 0.56rem;
-    letter-spacing: 0.08em;
-  }
-
-  .compare__philosophy {
-    font-size: 0.56rem;
+  .bridge__side {
+    gap: 0.3rem;
+    font-size: 0.46rem;
     letter-spacing: 0.06em;
   }
+
+  .bridge__index {
+    font-size: 0.4rem;
+  }
+
+  .bridge__core {
+    gap: 0.35rem;
+    font-size: 0.68rem;
+    letter-spacing: -0.01em;
+  }
+
+  .bridge__diamond {
+    width: 4px;
+    height: 4px;
+  }
+
+  .bridge__rail {
+    min-width: 5px;
+  }
+
+  .cover__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .cover__hint {
+    display: none;
+  }
 }
 
-:global(html[lang='zh-CN']) .compare__labels {
-  letter-spacing: 0.08em;
-}
+@media (max-width: 370px) {
+  .bridge__rail {
+    display: none;
+  }
 
-:global(html[lang='zh-CN']) .compare__philosophy {
-  letter-spacing: 0.08em;
+  .bridge {
+    justify-content: space-between;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel,
-  .axis__dot,
-  .panel__name,
-  .panel__link span,
-  .panel__media,
-  .panel__video,
-  .panel__play,
-  .panel__hint,
-  .panel__film {
+  .plate__still,
+  .plate__video,
+  .plate__action,
+  .plate__action span {
     transition: none;
-  }
-
-  .panel__video {
-    transform: none;
-  }
-
-  .panel__pulse {
-    animation: none;
   }
 }
 </style>
