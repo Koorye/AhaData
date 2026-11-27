@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <!--
+      The head is static on purpose: the page is a Vue app, so the shipped HTML
+      is the only metadata a non-rendering crawler sees. The language switch
+      updates title/description/locale at runtime (src/composables/useSeo.ts),
+      but the defaults here must read as English.
+    -->
+    <title>AhaData Group — A team for human and robot data</title>
+    <meta
+      name="description"
+      content="AhaData Group is a research team at BAAI. We build HumanCOIN and RoboCOIN, the physiological and physical sides of manipulation, with capture and annotation around them."
+    />
+    <meta
+      name="keywords"
+      content="AhaData, HumanCOIN, RoboCOIN, egocentric dataset, bimanual manipulation, human intent, embodied AI, robot learning, BAAI"
+    />
+    <meta name="author" content="BAAI · AhaData Group" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!-- Add an absolute canonical + hreflang once the deployment domain is fixed. -->
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#d3e8fa" />
+
+    <script>
+      /* Resolve the colour theme before first paint; useTheme() takes over. */
+      ;(() => {
+        try {
+          const stored = localStorage.getItem('ahadata-theme')
+          const query = new URLSearchParams(location.search).get('theme')
+          const mode =
+            query === 'light' || query === 'dark'
+              ? query
+              : stored === 'light' || stored === 'dark'
+                ? stored
+                : 'system'
+          const dark =
+            mode === 'dark' ||
+            (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          const theme = dark ? 'dark' : 'light'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.dataset.themeMode = mode
+          document.documentElement.style.colorScheme = theme
+          const meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#0b131b' : '#d3e8fa')
+        } catch {
+          /* no storage / no matchMedia: the light default is fine */
+        }
+      })()
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AhaData Group" />
+    <meta property="og:title" content="AhaData Group — A team for human and robot data" />
+    <meta
+      property="og:description"
+      content="A research team at BAAI, building the data layer for human and robot manipulation."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AhaData Group — A team for human and robot data" />
+    <meta
+      name="twitter:description"
+      content="A research team at BAAI, building the data layer for human and robot manipulation."
+    />
+  </head>
+
+  <body>
+    <div id="app"></div>
+
+    <noscript>
+      <div
+        style="max-width: 46rem; margin: 3rem auto; padding: 0 1.5rem; font: 400 1rem/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #14202b"
+      >
+        <p
+          style="font: 600 0.72rem/1.4 ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #55666f"
+        >
+          BAAI · AhaData Group
+        </p>
+        <h1 style="font-size: 2rem; line-height: 1.15; margin: 0.6rem 0 1rem">
+          A team for human and robot data.
+        </h1>
+        <p style="margin: 0 0 1rem">
+          AhaData Group is a research team at BAAI. We build HumanCOIN and RoboCOIN: the
+          physiological and physical sides of manipulation, with capture and annotation between
+          them.
+        </p>
+        <ul style="margin: 0; padding-left: 1.2rem">
+          <li><a href="https://flagopen.github.io/HumanCOIN/">HumanCOIN — 12,500 hours of human manipulation</a></li>
+          <li><a href="https://flagopen.github.io/RoboCOIN/">RoboCOIN — 180K+ bimanual robot trajectories</a></li>
+        </ul>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

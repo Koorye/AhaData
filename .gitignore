@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.pnpm-store/
+.shots/
+.chrome-*/
+.legacy-static/
+*.local
+
+.remote/
+.deploy/
+.tmp*/
