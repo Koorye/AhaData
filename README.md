@@ -40,9 +40,20 @@ Footer     品牌 + HumanCOIN / RoboCOIN / GitHub
 pnpm install
 pnpm dev       # http://127.0.0.1:5180
 pnpm build     # vue-tsc --noEmit && vite build → dist/
-pnpm downloads:sync  # 从 RoboCOIN / HumanCOIN stats API 重新生成下载序列
+pnpm downloads:sync  # 手动刷新下载快照（每日 Action 也会自动执行）
 pnpm preview   # 预览 dist/
 ```
+
+### 下载数据每日同步
+
+`.github/workflows/sync-downloads.yml` 每天 **09:17（Asia/Shanghai）** 自动：
+
+1. 从 RoboCOIN / HumanCOIN stats API 拉取最新累计下载序列
+2. 更新 `src/data/download-trends.json`
+3. 若快照有变化，提交回 `main`
+4. 重新构建并更新 `gh-pages`
+
+也可以在 Actions 页面手动 `Run workflow`。首次部署后无需每天手动 sync。
 
 ## 目录
 
@@ -62,6 +73,7 @@ scripts/fetch-download-trends.mjs 从两个 stats API 生成下载序列
 public/film/                   Hero hover 影片（5–6s 静音循环）与 poster
   components/                  SiteNav, SectionHead, CorpusText, TrendLine
   sections/                    Hero, Corpora, Impact, Member, Partners, SiteFooter
+.github/workflows/             每日下载同步与 gh-pages 部署
   composables/                 useI18n, useTheme, useReveal, useScrollSpy, useSeo
   styles/                      tokens.css, base.css
   assets/fonts/                jost / montserrat variable woff2
@@ -159,7 +171,7 @@ pnpm build
 - 合作机构不再分 HumanCOIN / RoboCOIN；Universities 12、Companies 34，共 46 个条目，按 4 列 logo 网格排列。
   Ant Digital 在两个项目页各出现一次，合并为 “Ant Digital Technologies · Ant Group”。
 - 没有 Contact section，也没有 nav / footer 的 Contact 链接；联系入口保留在 Member 的邮箱里。
-- Impact 的登记数（909 / 361 / 63）来自 `/api/v1/stats`，地图上的 63 个点就是它的 `by_country`；下载趋势由 RoboCOIN / HumanCOIN stats API 生成，与 82 条论文使用记录是另一套口径。
+- Impact 的登记数（909 / 361 / 63）来自 `/api/v1/stats`，地图上的 63 个点就是它的 `by_country`；下载趋势由每日 Action 从 RoboCOIN / HumanCOIN stats API 同步到静态 JSON，与 82 条论文使用记录是另一套口径。
 - 完整清单 `/usage/` 不再按 training / base / fine-tune / benchmark 分角色；只按 VLA / WAM / World models / Benchmarks / Other 分方向。
 - 地图展示全部 63 个国家/地区点；点的大小按登记数缩放，hover 时显示国家代号和登记数。
 - 外链已核对：HumanCOIN / RoboCOIN / DataManager / arXiv / GitHub / BAAI / HumanCOIN-Collect 均 200。

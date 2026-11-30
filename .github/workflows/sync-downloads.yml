@@ -1,0 +1,73 @@
+name: Sync download stats
+
+# 01:17 UTC = 09:17 Asia/Shanghai. The stats API usually has the previous
+# day's data by then; the workflow updates the snapshot, builds and deploys.
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-downloads
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Refresh download snapshot
+        run: pnpm downloads:sync
+
+      - name: Commit refreshed snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- src/data/download-trends.json; then
+            git add src/data/download-trends.json
+            git commit -m "chore: sync download stats"
+            git push origin HEAD:main
+          else
+            echo "Download snapshot is unchanged."
+          fi
+
+      - name: Build
+        run: pnpm build
+
+      - name: Deploy dist to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git worktree add --detach .deploy origin/gh-pages
+          find .deploy -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a dist/. .deploy/
+          cd .deploy
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No deployment changes."
+            exit 0
+          fi
+          git commit -m "chore: deploy download stats"
+          git push origin HEAD:gh-pages
