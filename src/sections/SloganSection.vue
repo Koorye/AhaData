@@ -10,16 +10,11 @@ const { t } = useI18n()
     <div class="shell">
       <p class="kicker">{{ SLOGAN.kicker }}</p>
 
-      <div class="slogan__grid">
-        <h1 v-reveal class="slogan__title">{{ t(SLOGAN.title) }}</h1>
+      <h1 v-reveal class="slogan__title">{{ t(SLOGAN.title) }}</h1>
 
-        <div v-reveal="90" class="slogan__side">
-          <p class="slogan__lede">{{ t(SLOGAN.lede) }}</p>
-          <a class="slogan__scroll" href="#belief">
-            {{ t(SLOGAN.scroll) }} <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-      </div>
+      <a v-reveal="90" class="slogan__scroll" href="#belief">
+        {{ t(SLOGAN.scroll) }} <span aria-hidden="true">↓</span>
+      </a>
 
       <div class="slogan__foot">
         <span>{{ t(SLOGAN.footLeft) }}</span>
@@ -36,40 +31,22 @@ const { t } = useI18n()
   border-bottom: 1px solid var(--line);
 }
 
-.slogan__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  align-items: end;
-  column-gap: clamp(2rem, 5vw, 5rem);
-  margin-top: 1.4rem;
-}
-
 .slogan__title {
-  max-width: 9ch;
-  font-size: clamp(3.4rem, 1.3rem + 6.5vw, 7.2rem);
+  max-width: none;
+  margin-top: 1.4rem;
+  font-size: clamp(1.35rem, 6vw, 4.6rem);
   font-weight: 400;
-  letter-spacing: -0.065em;
-  line-height: 0.9;
-  text-wrap: balance;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
   color: var(--ink);
-}
-
-.slogan__side {
-  max-width: 25rem;
-  padding-bottom: 0.4rem;
-}
-
-.slogan__lede {
-  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.12rem);
-  line-height: 1.65;
-  color: var(--ink-soft);
 }
 
 .slogan__scroll {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  margin-top: 1.5rem;
+  margin-top: 1.8rem;
   padding-bottom: 3px;
   border-bottom: 1px solid var(--line-strong);
   font-family: var(--ff-mono);
@@ -106,21 +83,6 @@ const { t } = useI18n()
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-mute);
-}
-
-@media (max-width: 900px) {
-  .slogan__grid {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 2rem;
-  }
-
-  .slogan__title {
-    max-width: 11ch;
-  }
-
-  .slogan__side {
-    max-width: 32rem;
-  }
 }
 
 @media (max-width: 640px) {

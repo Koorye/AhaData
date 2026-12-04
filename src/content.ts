@@ -57,10 +57,6 @@ export const SLOGAN = {
     en: 'Aha Data for Aha Moment.',
     zh: 'Aha Data for Aha Moment.',
   } satisfies Bi,
-  lede: {
-    en: 'We build the data layer that turns human intent and robot action into one continuous, readable signal.',
-    zh: '我们构建一层数据基础设施，让人类的意图与机器人的动作成为同一条连续、可读的信号。',
-  } satisfies Bi,
   scroll: { en: 'What we believe', zh: '我们相信' } satisfies Bi,
   footLeft: { en: 'Human intent / Robot action', zh: '人类意图 / 机器人动作' } satisfies Bi,
   footRight: { en: 'One protocol', zh: '同一套协议' } satisfies Bi,
