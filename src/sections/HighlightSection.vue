@@ -100,6 +100,10 @@ const robotPrimary = ROBO_COIN.links.find((link) => link.primary) ?? ROBO_COIN.l
 </template>
 
 <style scoped>
+.highlight {
+  border-top: 0;
+}
+
 .highlight__head {
   margin-bottom: clamp(1.3rem, 2.5vw, 2rem);
 }

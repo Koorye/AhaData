@@ -18,7 +18,22 @@ function hasSeenCover() {
   }
 }
 
-const revisit = hasSeenCover()
+function cameFromInternalPage() {
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+  if (navigation?.type === 'reload') return false
+  if (!document.referrer) return false
+  try {
+    const referrer = new URL(document.referrer)
+    if (referrer.origin !== window.location.origin) return false
+    return /(?:^|\/)(research|member|partners)\.html$/.test(referrer.pathname)
+  } catch {
+    return false
+  }
+}
+
+// Only skip the intro when returning from another page in the site.
+// Direct visits and refreshes still get the loading sequence.
+const revisit = hasSeenCover() && cameFromInternalPage()
 const ready = ref(revisit)
 let scrollbarGap = 0
 

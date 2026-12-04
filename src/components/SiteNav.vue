@@ -156,11 +156,9 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: var(--nav-bg);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  background: transparent;
   border-bottom: 1px solid transparent;
-  transition: border-color var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease);
+  transition: border-color var(--dur-2) var(--ease);
 }
 
 .nav.is-scrolled {

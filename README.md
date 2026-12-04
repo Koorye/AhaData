@@ -17,7 +17,7 @@ Footer             品牌 + HumanCOIN / RoboCOIN / GitHub
 ```
 
 - 首页是一个完整 cover：slogan + Observe/Intent/Act 视觉带 + Highlight；不放 Data / Member / Partners 的完整内容。
-- 首次进入首页时，先在**正常位置**显示 cover 视觉：只有 AI 假人、机器人、直线轨道和 z 环，不显示标题、导航和底部内容。完成后在 sessionStorage 记标记，站内切回首页时直接显示文字，不再重播加载。
+- 首次进入首页时，先在**正常位置**显示 cover 视觉：只有 AI 假人、机器人、直线轨道和 z 环，不显示标题、导航和底部内容。完成后在 sessionStorage 记标记；只有从 Research / Member / Partners 返回首页时才直接显示文字、不重播加载。直接进入首页或刷新仍会播放加载。
 - 三个同心环在 0.12s / 0.42s / 0.72s 逐个出现，每环各有一个发光点旋转。
 - 图片和字体就绪后，标题、标签、导航、底部数据和 Highlight 淡入；视觉不移动、不缩放，一直在最终位置；滚动解锁。
 - 最终 cover 不再强制 100vh，高度由内容决定（1440 约 620px），避免上下大面积留白。
@@ -93,7 +93,9 @@ vite.config.ts                 base: './' + 4 个 HTML entry
 - 颜色、字号、间距、圆角、动效时长全部来自 `tokens.css`；强调色是低饱和雾蓝 / 灰青 / 燕麦。
 - 首页 cover：大字号 slogan + `Observe → z → Act` 视觉带（左侧无眼假人、右侧机器人、中央 z/clock）。
 - 加载和完成后视觉都在正文宽度内，左右图与正文对齐，不贴屏幕边缘；中间是一条完全水平的 Observe–z–Act 线。
-- z 上叠三个同心环，逐个出现；每个环有自己的发光点，分别以 2.2s / 3.1s / 4.2s 旋转。ready 前后保持同一速度，避免文字出现时圆环重置；`prefers-reduced-motion` 下全部停止。
+- 运动由 rAF 驱动：光点从 human 一侧出发，缓入 z，停顿后再加速射向 robot；时间轴扫描线与光点同步。
+- 每环的入射 / 出射时刻直接从主光点与圆环左右交点的位置反解；主光点到达环左缘时才分出顺 / 逆时针两个光点，到环右缘时两边正好汇合并闪光。resize 时重新测量环半径与轨道宽度。
+- 主光点与时间轴光点带拖尾；外圈 2px、中圈 1.5px、内圈 1px。`prefers-reduced-motion` 下停止并隐藏运动光点。
 - 加载期间锁定滚动时按滚动条实际宽度给 body 补 padding，文字出现、滚动恢复时图片不会横向位移。
 - 顶部是 slogan、What we believe、右侧 belief statement；底部是 HumanCOIN / RoboCOIN 指标、caption 和 Highlight 入口。
 - Highlight 的图片不带框，文字在图片外；使用论文封面图，hover 恢复原色，不放大。
