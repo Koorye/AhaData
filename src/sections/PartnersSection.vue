@@ -113,8 +113,7 @@ const { t } = useI18n()
   width: auto;
   height: auto;
   object-fit: contain;
-  opacity: 0.66;
-  transition: opacity var(--dur-2) var(--ease);
+  opacity: 1;
 }
 
 .partner__mark {
@@ -129,10 +128,6 @@ const { t } = useI18n()
   font-size: 0.4rem;
   letter-spacing: 0.03em;
   color: var(--ink-soft);
-}
-
-.partner:hover .partner__logo img {
-  opacity: 0.9;
 }
 
 .partner__name {
