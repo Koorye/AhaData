@@ -57,19 +57,12 @@ export const SLOGAN = {
     en: 'Aha Data for Aha Moment.',
     zh: 'Aha Data for Aha Moment.',
   } satisfies Bi,
-  scroll: { en: 'What we believe', zh: '我们相信' } satisfies Bi,
   footLeft: { en: 'Human intent / Robot action', zh: '人类意图 / 机器人动作' } satisfies Bi,
   footRight: { en: 'One protocol', zh: '同一套协议' } satisfies Bi,
 }
 
 export const BELIEF = {
-  num: '01',
   kicker: { en: 'What we believe', zh: '我们相信' } satisfies Bi,
-  title: { en: 'One clock. Every body.', zh: '一个时钟，所有身体。' } satisfies Bi,
-  aside: {
-    en: 'Human intent is recorded before action. Robot action is shared across embodiments.',
-    zh: '人的意图在动作之前被记录，机器人的动作在不同本体之间共享。',
-  } satisfies Bi,
   caption: {
     en: 'HumanCOIN records the middle. RoboCOIN makes the action plural.',
     zh: 'HumanCOIN 记录中间层，RoboCOIN 让动作跨越不同身体。',
@@ -83,7 +76,7 @@ export const BELIEF = {
 }
 
 export const HIGHLIGHT = {
-  num: '02',
+  num: '01',
   kicker: { en: 'Highlight', zh: '亮点' } satisfies Bi,
   research: { en: 'Read the research', zh: '查看研究' } satisfies Bi,
 }

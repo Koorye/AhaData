@@ -7,16 +7,17 @@ HumanCOIN / RoboCOIN 作为两个 highlight；Research、Member、Partners 是�
 ## 页面结构
 
 ```
-/                  Aha Data for Aha Moment.
-                   01 What we believe — One clock. Every body.
-                   02 Highlight — HumanCOIN + RoboCOIN
+/                  Loading cover — Aha Data for Aha Moment.
+                   Observe → z → Act with rotating orbit
+                   01 Highlight — HumanCOIN + RoboCOIN
 /research.html     01 Data（HumanCOIN / RoboCOIN 详细说明）
 /member.html       03 Member（两位负责人）
 /partners.html     04 Partners（Universities / Companies）
 Footer             品牌 + HumanCOIN / RoboCOIN / GitHub
 ```
 
-- 首页只负责 slogan、belief、highlight；不放 Data / Member / Partners 的完整内容。
+- 首页是一个完整 cover：slogan + Observe/Intent/Act 视觉带 + Highlight；不放 Data / Member / Partners 的完整内容。
+- 页面加载时先显示 cover 视觉（人像、机器人、轨道），中央轨道点旋转；图片就绪后标题、标签、导航、Highlight 和页脚才淡入。
 - Research 只保留 Data；Impact、下载趋势、登记地图和使用清单已移除。
 - 导航为 **Research / Member / Partners**；品牌标回首页。
 - Highlight 沿用 Data 的左右交替布局：一段文字 + 一张横向画面 + 三个数字。
@@ -49,12 +50,12 @@ member.html                    Member
 partners.html                  Partners
 src/
   main.ts                      initTheme / initSeo / v-reveal / mount
-  App.vue                      Slogan → Belief → Highlight
+  App.vue                      Cover（loading）→ Highlight
   content.ts                   全部双语文案
   pages/                       PageShell / ResearchPage / MemberPage / PartnersPage
   *-main.ts                    research / member / partners 的 MPA entry
   components/                  SiteNav, SectionHead, CorpusText
-  sections/                    Slogan, Belief, Highlight, Corpora, People, Partners, SiteFooter
+  sections/                    Cover, Highlight, Corpora, People, Partners, SiteFooter
   composables/                 useI18n, useTheme, useReveal, useScrollSpy, useSeo
   styles/                      tokens.css, base.css
   assets/fonts/                jost / montserrat variable woff2
@@ -68,7 +69,7 @@ vite.config.ts                 base: './' + 4 个 HTML entry
 ## 内容
 
 - **首页 slogan**：`SLOGAN`
-- **What we believe**：`BELIEF`；视觉带为 `observe → z → act`，左右用论文局部图，中间是一个时钟节点
+- **What we believe**：`BELIEF`；视觉带为 `observe → z → act`，左右用 AI 生成的假人 / 机器人图，中间是一个时钟节点。封面结构在 `CoverSection.vue`。
 - **Highlight**：`HIGHLIGHT`；两个项目页读 `HUMAN_COIN` / `ROBO_COIN`
 - **Research**：`DATA_HEAD` + `HUMAN_COIN` / `ROBO_COIN`
 - **Member**：`PEOPLE`
@@ -76,8 +77,7 @@ vite.config.ts                 base: './' + 4 个 HTML entry
 
 首页组件：
 
-- `src/sections/SloganSection.vue`
-- `src/sections/BeliefSection.vue`
+- `src/sections/CoverSection.vue`（slogan + belief + loading）
 - `src/sections/HighlightSection.vue`
 
 独立页面由 `src/pages/PageShell.vue` 组合已有 section；`SiteNav` 用 `active` prop 标记当前页。
@@ -85,8 +85,9 @@ vite.config.ts                 base: './' + 4 个 HTML entry
 ## 设计
 
 - 颜色、字号、间距、圆角、动效时长全部来自 `tokens.css`；强调色是低饱和雾蓝 / 灰青 / 燕麦。
-- 首页：大字号 slogan → `Observe → z → Act` 的 belief 视觉带（HumanCOIN 传感器人像 / RoboCOIN 多本体局部图）→
-  HumanCOIN / RoboCOIN 左右交替的 highlight。
+- 首页 cover：大字号 slogan + `Observe → z → Act` 视觉带（左侧无眼假人、右侧机器人、中央 z/clock）。
+- 加载时只显示两侧图像、细线和旋转发光轨道点；约 1.6s 后标题、标签、导航、Highlight、页脚淡入，滚动解锁。
+- 中央轨道点用 CSS `@keyframes` 旋转；loading 时约 2.2s/圈，ready 后放慢到 8s/圈；`prefers-reduced-motion` 下停止。
 - Highlight 的图片不带框，文字在图片外；使用论文封面图，hover 恢复原色，不放大。
 - Research 的 Data 图片同样无框；hover 恢复原色，不放大。
 - Member 无头像、无卡片框；Partners 是一排三个的 logo 网格，名字在 logo 右侧；logo 和名称字号都放大了。
@@ -109,5 +110,6 @@ pnpm build
 - BAAI 标志来自公开项目页。
 - Data 说明图由 HumanCOIN / RoboCOIN 项目资料提供。
 - Highlight 使用 HumanCOIN / RoboCOIN 论文封面图，与 Research 的 Data 图一致。
+- 封面左侧假人和右侧机器人使用 AI 生成的独立素材（`public/img/cover-mannequin.jpg` / `cover-robot-ai.jpg`）。
 - 合作方名单与 logo 来自 HumanCOIN / RoboCOIN 项目页的公开合作标识。
 - Jost / Montserrat 为 SIL Open Font License，woff2 取自 HumanCOIN 仓库。
