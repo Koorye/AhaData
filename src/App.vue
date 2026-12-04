@@ -2,11 +2,9 @@
 import { UI } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 import SiteNav from '@/components/SiteNav.vue'
-import HeroSection from '@/sections/HeroSection.vue'
-import CorporaSection from '@/sections/CorporaSection.vue'
-import ImpactSection from '@/sections/ImpactSection.vue'
-import PeopleSection from '@/sections/PeopleSection.vue'
-import PartnersSection from '@/sections/PartnersSection.vue'
+import SloganSection from '@/sections/SloganSection.vue'
+import BeliefSection from '@/sections/BeliefSection.vue'
+import HighlightSection from '@/sections/HighlightSection.vue'
 import SiteFooter from '@/sections/SiteFooter.vue'
 
 const { t } = useI18n()
@@ -17,11 +15,9 @@ const { t } = useI18n()
   <SiteNav />
 
   <main id="main">
-    <HeroSection />
-    <CorporaSection />
-    <ImpactSection />
-    <PeopleSection />
-    <PartnersSection />
+    <SloganSection />
+    <BeliefSection />
+    <HighlightSection />
   </main>
 
   <SiteFooter />

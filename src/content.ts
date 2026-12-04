@@ -41,15 +41,56 @@ export const UI = {
 
 export interface NavItem {
   id: string
+  href: string
   label: Bi
 }
 
 export const NAV: NavItem[] = [
-  { id: 'data', label: { en: 'Data', zh: '数据' } },
-  { id: 'impact', label: { en: 'Impact', zh: '影响' } },
-  { id: 'member', label: { en: 'Member', zh: '成员' } },
-  { id: 'partners', label: { en: 'Partners', zh: '合作' } },
+  { id: 'research', href: 'research.html', label: { en: 'Research', zh: '研究' } },
+  { id: 'member', href: 'member.html', label: { en: 'Member', zh: '成员' } },
+  { id: 'partners', href: 'partners.html', label: { en: 'Partners', zh: '合作' } },
 ]
+
+export const SLOGAN = {
+  kicker: 'BAAI · AHADATA GROUP',
+  title: {
+    en: 'Aha Data for Aha Moment.',
+    zh: 'Aha Data for Aha Moment.',
+  } satisfies Bi,
+  lede: {
+    en: 'We build the data layer that turns human intent and robot action into one continuous, readable signal.',
+    zh: '我们构建一层数据基础设施，让人类的意图与机器人的动作成为同一条连续、可读的信号。',
+  } satisfies Bi,
+  scroll: { en: 'What we believe', zh: '我们相信' } satisfies Bi,
+  footLeft: { en: 'Human intent / Robot action', zh: '人类意图 / 机器人动作' } satisfies Bi,
+  footRight: { en: 'One protocol', zh: '同一套协议' } satisfies Bi,
+}
+
+export const BELIEF = {
+  num: '01',
+  kicker: { en: 'What we believe', zh: '我们相信' } satisfies Bi,
+  title: { en: 'One signal. Two bodies.', zh: '一个信号，两种身体。' } satisfies Bi,
+  aside: {
+    en: 'Alignment is not a merge of datasets. It is a shared coordinate system for time, space and intent.',
+    zh: '对齐不是把两个数据集拼在一起，而是让时间、空间与意图共享同一套坐标。',
+  } satisfies Bi,
+  body: {
+    en: 'A human demonstration and a robot trajectory are not two separate worlds. They are one loop, observed from two sides. We record both under one protocol, so the hand, the signal and the machine can be read together.',
+    zh: '人的演示与机器人的轨迹不是两个世界，而是同一个回路的两面。我们用一套协议记录两者，让手、信号与机器可以被同时阅读。',
+  } satisfies Bi,
+}
+
+export const HIGHLIGHT = {
+  num: '02',
+  kicker: { en: 'Highlight', zh: '亮点' } satisfies Bi,
+  title: { en: 'HumanCOIN + RoboCOIN.', zh: 'HumanCOIN + RoboCOIN。' } satisfies Bi,
+  aside: {
+    en: 'One human corpus, one robot corpus, one alignment.',
+    zh: '一个人数据集，一个机器人数据集，一套对齐。',
+  } satisfies Bi,
+  research: { en: 'Read the research', zh: '查看研究' } satisfies Bi,
+}
+
 
 export const HERO = {
   kicker: 'BAAI · AHADATA GROUP',
@@ -277,7 +318,7 @@ export interface Person {
 }
 
 export const PEOPLE = {
-  num: '04',
+  num: '03',
   kicker: { en: 'Member', zh: '成员' } satisfies Bi,
   title: { en: 'The members.', zh: '成员。' } satisfies Bi,
   lede: {
@@ -321,7 +362,7 @@ export interface PartnerGroup {
 }
 
 export const PARTNERS = {
-  num: '05',
+  num: '04',
   kicker: { en: 'Partners', zh: '合作' } satisfies Bi,
   title: { en: 'Built together.', zh: '一起完成。' } satisfies Bi,
   lede: {

@@ -2,9 +2,8 @@
 /**
  * The masthead.
  *
- * One bar carries the institute mark, the section index, and the three controls
- * a reader needs on a hub: language, appearance, and the way to GitHub. The
- * section in view is marked with colour; a hairline fills as the page is read.
+ * Research, Member and Partners are standalone pages; the current page marker
+ * is passed in by the page shell. A hairline still fills as the page is read.
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { NAV, SITE, UI } from '@/content'
@@ -14,7 +13,9 @@ import { useTheme } from '@/composables/useTheme'
 
 const { t, isZh, toggle: toggleLang } = useI18n()
 const { resolved, toggle: toggleTheme } = useTheme()
-const { active, progress, atTop } = useScrollSpy(NAV.map((item) => item.id))
+const props = withDefaults(defineProps<{ active?: string }>(), { active: '' })
+const { progress, atTop } = useScrollSpy([])
+const active = computed(() => props.active)
 
 const BAAI_MARK = 'img/baai-mark.png'
 const GITHUB = SITE.github
@@ -41,7 +42,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 <template>
   <header class="nav" :class="{ 'is-scrolled': !atTop }">
     <div class="nav__inner">
-      <a class="nav__brand" href="#top" :aria-label="`${SITE.group} home`">
+      <a class="nav__brand" href="./" :aria-label="`${SITE.group} home`">
         <img class="nav__logo" :src="BAAI_MARK" alt="BAAI" />
         <span class="nav__rule" aria-hidden="true" />
         <span class="nav__name">AhaData</span>
@@ -52,7 +53,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
         <a
           v-for="item in NAV"
           :key="item.id"
-          :href="`#${item.id}`"
+          :href="item.href"
           :class="{ 'is-active': active === item.id }"
           :aria-current="active === item.id ? 'true' : undefined"
         >{{ t(item.label) }}</a>
@@ -110,7 +111,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
         <a
           v-for="item in NAV"
           :key="item.id"
-          :href="`#${item.id}`"
+          :href="item.href"
           :aria-current="active === item.id ? 'true' : undefined"
           @click="closeMenu"
         >{{ t(item.label) }}</a>

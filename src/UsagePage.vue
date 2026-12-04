@@ -20,7 +20,7 @@ const COPY = {
     en: 'Every work below uses RoboCOIN in its own way — as training data, a base for rebuilt data, a benchmark, or a fine-tuning set. We keep the records together and let the work speak.',
     zh: '下面每一项都在以自己的方式使用 RoboCOIN：训练数据、二次构建的基础、评测基准，或微调数据。我们不再拆角色，只把记录放在一起。',
   } satisfies Bi,
-  back: { en: '← Impact', zh: '← 影响' } satisfies Bi,
+  back: { en: '← Research', zh: '← 研究' } satisfies Bi,
   all: { en: 'All', zh: '全部' } satisfies Bi,
   count: { en: 'records', zh: '条记录' } satisfies Bi,
   note: {
@@ -32,7 +32,7 @@ const COPY = {
     zh: '机构名取自论文首页，不代表所有列名机构均对工作背书。',
   } satisfies Bi,
   home: { en: 'AhaData Group', zh: 'AhaData Group' } satisfies Bi,
-  impact: { en: 'Impact', zh: '影响' } satisfies Bi,
+  impact: { en: 'Research', zh: '研究' } satisfies Bi,
 } as const
 
 const DIRECTION_ZH: Record<UsageDirection, string> = {
@@ -88,7 +88,7 @@ function selectFilter(next: Filter) {
         <span class="usage-brand__group">GROUP</span>
       </a>
       <div class="usage-nav__actions">
-        <a class="usage-nav__back" href="../#impact">{{ t(COPY.back) }}</a>
+        <a class="usage-nav__back" href="../research.html#impact">{{ t(COPY.back) }}</a>
         <button class="usage-icon" type="button" :aria-label="isZh ? 'Switch to English' : '切换到中文'" @click="toggleLang">
           {{ isZh ? 'EN' : '中文' }}
         </button>
@@ -158,7 +158,7 @@ function selectFilter(next: Filter) {
     <footer class="usage-foot">
       <span>© 2026 {{ t(COPY.home) }} · BAAI</span>
       <span class="usage-foot__links">
-        <a href="../#impact">{{ t(COPY.impact) }} ↗</a>
+        <a href="../research.html#impact">{{ t(COPY.impact) }} ↗</a>
         <a href="https://github.com/FlagOpen/RoboCOIN" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </span>
     </footer>

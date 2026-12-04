@@ -1,34 +1,33 @@
 # AhaData Group — group hub
 
-以 [HumanCOIN 项目页](https://flagopen.github.io/HumanCOIN/) 的设计语言做的团队首页：
-顶部是团队封面（**A team for human and robot data.** + 两位负责人）和 **HumanCOIN ↔ RoboCOIN** 轴，
-下面数据、影响、成员、合作四节。
-**Vue 3 + TypeScript + Vite**，结构参照 `/home/baai/Projects/HumanCOIN-homepage`。
+AhaData Group 的团队主页：**Aha Data for Aha Moment**，以及我们相信的“human + robot 无缝对齐”，
+落到 **HumanCOIN / RoboCOIN** 两个数据集。Research、Member、Partners 各自是独立页面。
+**Vue 3 + TypeScript + Vite**，沿用 HumanCOIN 项目页的纸面设计语言。
 
 ## 页面结构
 
 ```
-Hero       A team for human and robot data.
-           The group · Guocai Yao / Shihan Wu
-           Human · Physiological  ←→  Real robot · Physical
-           双联静帧 + Human intent → One protocol → Robot action 桥接线
-01 Data    HumanCOIN / RoboCOIN 两张详细卡
-02 Impact  RoboCOIN / HumanCOIN 下载趋势 + 登记地图 + VLA / WAM / WM / Benchmark 精选 + 完整清单
-04 Member  两位负责人（无头像）
-05 Partners  Universities → Companies，logo 网格，一排四个
-Footer     品牌 + HumanCOIN / RoboCOIN / GitHub
+/                  Aha Data for Aha Moment.
+                   01 What we believe — One signal. Two bodies.
+                   02 Highlight — HumanCOIN + RoboCOIN
+/research.html     01 Data（两个数据集的详细说明）
+                   02 Impact（下载趋势 / 登记地图 / VLA·WAM·WM·Benchmark 精选）
+/member.html       03 Member（两位负责人）
+/partners.html     04 Partners（Universities / Companies）
+/usage/            82 条 RoboCOIN 使用记录
+Footer             品牌 + HumanCOIN / RoboCOIN / GitHub
 ```
 
-- 封面先回答“这是谁”，再进入数据：团队名、mission、两位负责人和 Member 入口都在
-  首屏；HumanCOIN / RoboCOIN 的轴仍保留，作为团队正在做的事。
-- HumanCOIN 与 RoboCOIN 在一条轴上：左侧是人的生理侧（gaze、sEMG、EEG），
-  右侧是真机的物理侧（双臂轨迹、平台、任务）。
-- 全站使用同一张纸面底色，不再做白色 / 浅蓝 section 交替；分隔只靠细线。
+- 首页只负责三件事：slogan、belief、两个数据集的 highlight，不再放 Data / Impact / Member / Partners。
+- Research 是研究总页，保留原来的 Data 和 Impact；Impact 里仍然连到完整 usage 清单。
+- 导航只保留 **Research / Member / Partners** 三个页面；品牌标回首页。
+- 全站使用同一张纸面底色，分隔只靠细线。
 
 ## 技术选择
 
 - **Vue 3 `<script setup>` + TS + Vite 6**，无 UI 框架、无路由库；样式用 tokens + scoped CSS。
-- **Usage 是 Vite MPA**：`usage/index.html` 有独立静态 title/description，深链接天然可用。
+- **Vite MPA**：`research.html` / `member.html` / `partners.html` / `usage/index.html` 都有独立静态
+  title/description，深链接天然可用。
 - **自托管字体**：Jost（正文）与 Montserrat（字标），中文回退系统 CJK。
 - **深浅色 + 中英双语**：`useTheme` / `useI18n`，与 HumanCOIN 的交互一致。
 
@@ -58,47 +57,52 @@ pnpm preview   # 预览 dist/
 ## 目录
 
 ```
-index.html                     首页（静态 head + #app）
-usage/                         完整使用清单（MPA）
-  index.html
+index.html                     首页（slogan / belief / highlight）
+research.html                  研究总页（Data + Impact）
+member.html                    Member 页
+partners.html                  Partners 页
+usage/
+  index.html                   82 条使用记录（MPA）
 src/
   main.ts                      initTheme / initSeo / v-reveal / mount
-  App.vue                      Hero → Data → Impact → Member → Partners
-  content.ts                   首页全部双语文案（唯一文案来源）
+  App.vue                      Slogan → Belief → Highlight
+  content.ts                   首页 + 三个页面 + 数据/成员/合作的全部双语文案
   UsagePage.vue                /usage/ 完整清单页
   data/impact.ts               下载趋势、地图图例、精选工作
   data/download-trends.json    API 生成的下载序列（构建时静态使用）
   data/usage.ts                82 条使用记录
+  pages/                       PageShell / ResearchPage / MemberPage / PartnersPage
+  *-main.ts                    research / member / partners 的 MPA entry
 scripts/fetch-download-trends.mjs 从两个 stats API 生成下载序列
-public/film/                   Hero hover 影片（5–6s 静音循环）与 poster
+public/film/                   Highlight hover 影片与 poster
   components/                  SiteNav, SectionHead, CorpusText, TrendLine
-  sections/                    Hero, Corpora, Impact, Member, Partners, SiteFooter
-.github/workflows/             每日下载同步与 gh-pages 部署
+  sections/                    Slogan, Belief, Highlight, Corpora, Impact, People, Partners, SiteFooter
   composables/                 useI18n, useTheme, useReveal, useScrollSpy, useSeo
   styles/                      tokens.css, base.css
   assets/fonts/                jost / montserrat variable woff2
 public/
-  img/                         BAAI 标志、HumanCOIN 封面、RoboCOIN 字标
+  img/                         标志、数据集说明图、logo
   favicon.svg
   .nojekyll
-vite.config.ts                 base: './' + 2 个 HTML entry
+.github/workflows/             每日下载同步与 gh-pages 部署
+vite.config.ts                 base: './' + 5 个 HTML entry
 ```
 
 ## 怎么改
 
-### 团队封面
+### 首页
 
-都在 `src/content.ts` 的 `HERO`：
+- `SLOGAN`（`src/content.ts`）：slogan、说明、What we believe 锚点。
+- `BELIEF`：首页 01 节标题、aside 和正文；桥接线固定为 `Human intent → One protocol → Robot action`。
+- `HIGHLIGHT`：首页 02 节标题和 Research 入口；两个项目卡读 `HERO.ends`。
+- 首页组件在 `src/sections/SloganSection.vue`、`BeliefSection.vue`、`HighlightSection.vue`。
 
-- `title` / `lede`：团队名与 mission；默认是 **A team for human and robot data.**
-- 封面不再显示团队条；两位负责人放在 Member 节。
-- 团队条直接读 `PEOPLE.members`，显示 Guocai Yao（Team lead）和 Shihan Wu（Project lead），
-  不重复写死在 HERO 里。
-- `axis.left` / `axis.right` / `axis.center`：轴两端与中间标签。
-- `ends.human` / `ends.robot`：两侧的名称、数字、注释、站外链接。
+### Research / Member / Partners
 
-悬停 / 键盘聚焦时的对比态在 `HeroSection.vue` 里，由 `side` 控制：
-未选中的一侧降到 35% 不透明度，对应端点放大；`prefers-reduced-motion` 下关闭过渡。
+- 页面入口是根目录的 `research.html`、`member.html`、`partners.html`；
+  `src/pages/*Page.vue` 只负责用 `PageShell` 组合已有 section。
+- Research 里同时包含 `CorporaSection` 和 `ImpactSection`；Member / Partners 各包含对应 section。
+- `SiteNav` 的 `active` prop 控制当前页高亮，页面导航目标在 `NAV` 里维护。
 
 ### 数据卡
 
@@ -125,7 +129,7 @@ vite.config.ts                 base: './' + 2 个 HTML entry
 
 ### 团队 / 合作
 
-- `PEOPLE.members`：`{ name, role, bio, email?, home? }`；无头像。`home` 会让名字和 Homepage 链接跳到主页，`email` 仍是 mailto。封面和 Member 节都读这份数据。
+- `PEOPLE.members`：`{ name, role, bio, email?, home? }`；无头像。`home` 会让名字和 Homepage 链接跳到主页，`email` 仍是 mailto。Member 独立页读这份数据。
 - `PARTNERS.groups`：保留 `universities` → `companies` 两组；
   每组是 `{ id, label, items: PartnerItem[] }`，每个 item 是 `{ name, logo?, mark }`。
   Universities 12、Companies 34，共 46 个条目，按 4 列 logo 网格排列，名字在 logo 右侧。
@@ -166,8 +170,8 @@ pnpm build
 
 ## 内容状态（发布前请确认）
 
-- 封面已经是团队优先：标题、mission、两位负责人、Member 入口都在首屏；下方才是两条数据线。
-- Member 只列两位负责人：Guocai Yao（团队负责人）、Shihan Wu（项目负责人）；无头像。Shihan 的邮箱为 `shihan.wu.koorye@outlook.com`，名字和 Homepage 跳到 `https://koorye.github.io/home/`。
+- 首页只保留三块：`Aha Data for Aha Moment.`、What we believe、HumanCOIN + RoboCOIN highlight；Data / Impact / Member / Partners 不再出现在首页。
+- Member 独立为 `/member.html`，只列两位负责人：Guocai Yao（团队负责人）、Shihan Wu（项目负责人）；无头像。Shihan 的邮箱为 `shihan.wu.koorye@outlook.com`，名字和 Homepage 跳到 `https://koorye.github.io/home/`。
 - 合作机构不再分 HumanCOIN / RoboCOIN；Universities 12、Companies 34，共 46 个条目，按 4 列 logo 网格排列。
   Ant Digital 在两个项目页各出现一次，合并为 “Ant Digital Technologies · Ant Group”。
 - 没有 Contact section，也没有 nav / footer 的 Contact 链接；联系入口保留在 Member 的邮箱里。
@@ -175,17 +179,16 @@ pnpm build
 - 完整清单 `/usage/` 不再按 training / base / fine-tune / benchmark 分角色；只按 VLA / WAM / World models / Benchmarks / Other 分方向。
 - 地图展示全部 63 个国家/地区点；点的大小按登记数缩放，hover 时显示国家代号和登记数。
 - 外链已核对：HumanCOIN / RoboCOIN / DataManager / arXiv / GitHub / BAAI / HumanCOIN-Collect 均 200。
-- 预览图：`preview.png`（整页）、`preview-top.png`（团队封面）、`preview-hover.png`（HumanCOIN hover 影片）、`preview-data.png`（01 Data 的两张说明图与按钮）、`preview-impact.png`（影响章节：下载趋势 + 地图 + 四方向精选）、`preview-usage.png`（完整使用清单）、`preview-member.png`（成员）、`preview-partners.png`（合作 logo 网格）、`preview-footer.png`（页脚）、`preview-dark.png`（深色）。
+- 预览图：`preview.png`（整页）、`preview-top.png`（首页 slogan）、`preview-highlight.png`（Highlight）、`preview-data.png`（01 Data 的两张说明图与按钮）、`preview-impact.png`（影响章节：下载趋势 + 地图 + 四方向精选）、`preview-usage.png`（完整使用清单）、`preview-member.png`（成员）、`preview-partners.png`（合作 logo 网格）、`preview-footer.png`（页脚）、`preview-dark.png`（深色）、`preview-research.png`（Research 页）、`preview-member-page.png`（Member 页）、`preview-partners-page.png`（Partners 页）。
 
 ## 设计说明
 
 - 颜色、字号、间距、圆角、动效时长全部来自 `tokens.css`；强调色是低饱和雾蓝 / 灰青 / 燕麦，不使用深蓝、深青或深棕金；深色只换颜色 token，不换布局。
-- 避免深色块：主按钮改为浅雾蓝底 + 墨字；Hero 的双联影像保持原始素材，但用低饱和滤镜压向纸面；文字放在图片外的纸面上，不再用深色遮罩。深色只保留正文、BAAI 标志和第三方品牌/影像素材。
-- 封面先给团队身份，再给数据轴：团队条和 Member 入口解决“点进来不像团队页”的问题；轴仍是团队工作的证据。
-- 章节眉标 `01 / 数据`、细线分隔、无头像成员卡，都是 HumanCOIN 的语法。
-- 未发布项不假装成已完成；首页保留四节（Data / Impact / Member / Partners），Works 已移除，不再有 Contact。
-- Hero 加一层冷色渐变（雾蓝→灰青→纸白），只在开头出现，到 Data 之前淡出；深色模式对应更淡的雾蓝/灰青。
-- Hero 是 HumanCOIN / RoboCOIN 的双联静帧，中间用 `Human intent → One protocol → Robot action` 的桥接线把两张图连成一套系统；左侧第一人称操作，右侧真机。hover / focus 时在对应图片内播放 muted film，另一侧和桥接标签退后。影片预加载为 none，离开暂停；减少动效时只显示静帧；窄屏叠为上下两张，桥接线保留。
+- 避免深色块：主按钮改为浅雾蓝底 + 墨字；Highlight 的双联影像保持原始素材，用低饱和滤镜压向纸面；文字放在图片外的纸面上，不使用深色遮罩。
+- 首页先给 slogan，再给 belief，最后给两个数据集：`Aha Data for Aha Moment.` → `One signal. Two bodies.` → `HumanCOIN + RoboCOIN.`。
+- What we believe 用一条 `Human intent → One protocol → Robot action` 的桥接线把“无缝对齐”讲清楚；这条线不再承担数据集封面。
+- Highlight 是 HumanCOIN / RoboCOIN 的双联静帧，hover / focus 时在对应图片内播放 muted film，另一侧退后；影片预加载为 none，离开暂停。
+- Research 独立页组合 Data + Impact；Member / Partners 各自独立；首页不再保留四节。
 - Impact 是连续的 hairline 指标带：左上两条累计下载趋势、右上世界 dot map（63 个国家/地区点，hover 显示代号和登记数）；下方三列 VLA / WAM / World models+Benchmarks（彩色 logo + 工作名 + 单位），底部是左侧的纯文字完整清单链接；无引用图表、无卡片边框。
 - Partners 是 Universities → Companies 的 logo 网格，一排四个，名字在 logo 右侧；Works 章节已移除。
 - Masthead 是全宽 header，左右各 48px gutter；品牌与章节链接靠左，GitHub / 主题 / 语言靠右，与 HumanCOIN 的导航对齐。
@@ -193,9 +196,9 @@ pnpm build
 
 ## 素材来源
 
-- BAAI 标志、HumanCOIN 封面、RoboCOIN 字标来自各自公开项目页；浅色 plate 使用反向的深色字标版本。
+- BAAI 标志来自公开项目页；Data 说明图由 HumanCOIN / RoboCOIN 项目资料提供；Highlight 使用项目影片的 poster。
 - 合作方名单与 logo 来自 HumanCOIN / RoboCOIN 项目页的公开合作标识；Impact 里出现的公司 logo 只对应论文工作，不代表合作背书。
 - 公司 logo 来自 Simple Icons（CC0）、Wikimedia Commons 的公开品牌文件，以及 CMU / Stanford / JD / Horizon 的官方 favicon，仅用于识别；Aether 使用文字 monogram fallback，Galbot 使用官网 meta icon，D-Robotics 使用 Horizon 几何标。
-- Hero 影片：HumanCOIN 的 L3 左侧视角片段与 RoboCOIN overview 片段，截取 6s / 5s，静音循环，自托管在 `public/film/`；仅作首页预览。
+- Highlight 影片：HumanCOIN 的 L3 左侧视角片段与 RoboCOIN overview 片段，截取 6s / 5s，静音循环，自托管在 `public/film/`；仅作首页 Highlight 预览。
 - 世界地图底图由 Natural Earth 110m land（public domain）离线生成 dot matrix；运行时不需要地图服务。
 - Jost / Montserrat 为 SIL Open Font License，woff2 取自 HumanCOIN 仓库。

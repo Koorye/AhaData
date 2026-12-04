@@ -8,18 +8,18 @@ import { useI18n } from './useI18n'
  */
 const META = {
   en: {
-    title: 'AhaData Group — A team for human and robot data',
+    title: 'AhaData Group — Aha Data for Aha Moment',
     description:
-      'AhaData Group is a research team at BAAI. We build HumanCOIN and RoboCOIN, the physiological and physical sides of manipulation, with capture and annotation around them.',
+      'AhaData Group is a research team at BAAI, building the data layer that aligns human intent and robot action through HumanCOIN and RoboCOIN.',
     social:
-      'A research team at BAAI, building the data layer for human and robot manipulation.',
+      'Aha Data for Aha Moment. Human intent and robot action, recorded as one signal.',
     locale: 'en_US',
   },
   zh: {
-    title: 'AhaData Group — 做人类与机器人数据的团队',
+    title: 'AhaData Group — Aha Data for Aha Moment',
     description:
-      'AhaData Group 是 BAAI 的一支研究团队，构建 HumanCOIN 与 RoboCOIN 两个人类与机器人操作数据集，并延伸到采集、标注与评测。',
-    social: 'BAAI 的一支研究团队，做人类与机器人操作数据的底层设施。',
+      'AhaData Group 是 BAAI 的一支研究团队，构建连接人类意图与机器人动作的数据层：HumanCOIN 与 RoboCOIN。',
+    social: 'Aha Data for Aha Moment。让人类意图与机器人动作成为同一条信号。',
     locale: 'zh_CN',
   },
 } as const

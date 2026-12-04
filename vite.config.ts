@@ -22,6 +22,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: page('./index.html'),
+        research: page('./research.html'),
+        member: page('./member.html'),
+        partners: page('./partners.html'),
         usage: page('./usage/index.html'),
       },
     },
