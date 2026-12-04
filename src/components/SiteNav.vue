@@ -124,8 +124,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 
 <style scoped>
 .nav {
-  --nav-gutter: clamp(1.5rem, 3.3vw, 3rem);
-
   position: sticky;
   top: 0;
   z-index: 60;
@@ -144,8 +142,10 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   display: flex;
   align-items: center;
   width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
   height: var(--nav-h);
-  padding-inline: var(--nav-gutter);
+  padding-inline: var(--page-gutter);
   gap: clamp(1.25rem, 2vw, 1.75rem);
 }
 
@@ -264,7 +264,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 
 .nav__mobile {
   display: none;
-  padding: 0.4rem var(--nav-gutter) 1.1rem;
+  padding: 0.4rem var(--page-gutter) 1.1rem;
   background: var(--paper);
   border-top: 1px solid var(--line);
 }
