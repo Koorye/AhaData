@@ -357,18 +357,6 @@ onMounted(async () => {
   animation-duration: 4.2s;
 }
 
-.cover.is-ready .cover__ring--1 .cover__orbit {
-  animation-duration: 7s;
-}
-
-.cover.is-ready .cover__ring--2 .cover__orbit {
-  animation-duration: 9s;
-}
-
-.cover.is-ready .cover__ring--3 .cover__orbit {
-  animation-duration: 11s;
-}
-
 .cover__orbit-dot {
   position: absolute;
   top: -3px;

@@ -90,7 +90,8 @@ vite.config.ts                 base: './' + 4 个 HTML entry
 - 颜色、字号、间距、圆角、动效时长全部来自 `tokens.css`；强调色是低饱和雾蓝 / 灰青 / 燕麦。
 - 首页 cover：大字号 slogan + `Observe → z → Act` 视觉带（左侧无眼假人、右侧机器人、中央 z/clock）。
 - 加载和完成后视觉都在正文宽度内，左右图与正文对齐，不贴屏幕边缘；中间是一条完全水平的 Observe–z–Act 线。
-- z 上叠三个同心环，逐个出现；每个环有自己的发光点，分别以 2.2s / 3.1s / 4.2s 旋转。ready 后分别放慢到 7s / 9s / 11s；`prefers-reduced-motion` 下全部停止。
+- z 上叠三个同心环，逐个出现；每个环有自己的发光点，分别以 2.2s / 3.1s / 4.2s 旋转。ready 前后保持同一速度，避免文字出现时圆环重置；`prefers-reduced-motion` 下全部停止。
+- 加载期间锁定滚动时按滚动条实际宽度给 body 补 padding，文字出现、滚动恢复时图片不会横向位移。
 - 顶部是 slogan、What we believe、右侧 belief statement；底部是 HumanCOIN / RoboCOIN 指标、caption 和 Highlight 入口。
 - Highlight 的图片不带框，文字在图片外；使用论文封面图，hover 恢复原色，不放大。
 - Research 的 Data 图片同样无框；hover 恢复原色，不放大。

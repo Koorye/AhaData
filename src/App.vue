@@ -9,18 +9,23 @@ import SiteFooter from '@/sections/SiteFooter.vue'
 
 const { t } = useI18n()
 const ready = ref(false)
+let scrollbarGap = 0
 
 function onCoverReady() {
   ready.value = true
   document.body.style.overflow = ''
+  document.body.style.paddingRight = ''
 }
 
 onMounted(() => {
+  scrollbarGap = Math.max(0, window.innerWidth - document.documentElement.clientWidth)
   document.body.style.overflow = 'hidden'
+  if (scrollbarGap > 0) document.body.style.paddingRight = `${scrollbarGap}px`
 })
 
 onBeforeUnmount(() => {
   document.body.style.overflow = ''
+  document.body.style.paddingRight = ''
 })
 </script>
 
