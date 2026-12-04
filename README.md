@@ -8,7 +8,7 @@ HumanCOIN / RoboCOIN 作为两个 highlight；Research、Member、Partners 是�
 
 ```
 /                  Aha Data for Aha Moment.
-                   01 What we believe — One signal. Two bodies.
+                   01 What we believe — One clock. Every body.
                    02 Highlight — HumanCOIN + RoboCOIN
 /research.html     01 Data（HumanCOIN / RoboCOIN 详细说明）
 /member.html       03 Member（两位负责人）
@@ -68,7 +68,7 @@ vite.config.ts                 base: './' + 4 个 HTML entry
 ## 内容
 
 - **首页 slogan**：`SLOGAN`
-- **What we believe**：`BELIEF`；桥接线使用 `HERO.intent` / `HERO.protocol` / `HERO.action`
+- **What we believe**：`BELIEF`；视觉带为 `observe → z → act`，左右用论文局部图，中间是一个时钟节点
 - **Highlight**：`HIGHLIGHT`；两个项目页读 `HUMAN_COIN` / `ROBO_COIN`
 - **Research**：`DATA_HEAD` + `HUMAN_COIN` / `ROBO_COIN`
 - **Member**：`PEOPLE`
@@ -85,7 +85,7 @@ vite.config.ts                 base: './' + 4 个 HTML entry
 ## 设计
 
 - 颜色、字号、间距、圆角、动效时长全部来自 `tokens.css`；强调色是低饱和雾蓝 / 灰青 / 燕麦。
-- 首页：大字号 slogan → 一条 `Human intent → One protocol → Robot action` 的 belief 桥接线 →
+- 首页：大字号 slogan → `Observe → z → Act` 的 belief 视觉带（HumanCOIN 传感器人像 / RoboCOIN 多本体局部图）→
   HumanCOIN / RoboCOIN 左右交替的 highlight。
 - Highlight 的图片不带框，文字在图片外；使用论文封面图，hover 恢复原色，不放大。
 - Research 的 Data 图片同样无框；hover 恢复原色，不放大。

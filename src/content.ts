@@ -69,15 +69,21 @@ export const SLOGAN = {
 export const BELIEF = {
   num: '01',
   kicker: { en: 'What we believe', zh: '我们相信' } satisfies Bi,
-  title: { en: 'One signal. Two bodies.', zh: '一个信号，两种身体。' } satisfies Bi,
+  title: { en: 'One clock. Every body.', zh: '一个时钟，所有身体。' } satisfies Bi,
   aside: {
-    en: 'Alignment is not a merge of datasets. It is a shared coordinate system for time, space and intent.',
-    zh: '对齐不是把两个数据集拼在一起，而是让时间、空间与意图共享同一套坐标。',
+    en: 'Human intent is recorded before action. Robot action is shared across embodiments.',
+    zh: '人的意图在动作之前被记录，机器人的动作在不同本体之间共享。',
   } satisfies Bi,
-  body: {
-    en: 'A human demonstration and a robot trajectory are not two separate worlds. They are one loop, observed from two sides. We record both under one protocol, so the hand, the signal and the machine can be read together.',
-    zh: '人的演示与机器人的轨迹不是两个世界，而是同一个回路的两面。我们用一套协议记录两者，让手、信号与机器可以被同时阅读。',
+  caption: {
+    en: 'HumanCOIN records the middle. RoboCOIN makes the action plural.',
+    zh: 'HumanCOIN 记录中间层，RoboCOIN 让动作跨越不同身体。',
   } satisfies Bi,
+  observe: { en: 'Observe', zh: '观察' } satisfies Bi,
+  intent: { en: 'Intent', zh: '意图' } satisfies Bi,
+  act: { en: 'Act', zh: '动作' } satisfies Bi,
+  clock: { en: 'One clock', zh: '一个时钟' } satisfies Bi,
+  signals: 'gaze · sEMG · EEG',
+  embodiments: { en: '15 embodiments', zh: '15 种本体' } satisfies Bi,
 }
 
 export const HIGHLIGHT = {
@@ -92,9 +98,6 @@ export const HERO = {
     en: 'Real robot + human · Physical + physiological',
     zh: '真机 + 人类 · 物理 + 生理',
   } satisfies Bi,
-  intent: { en: 'Human intent', zh: '人类意图' } satisfies Bi,
-  action: { en: 'Robot action', zh: '机器人动作' } satisfies Bi,
-  protocol: { en: 'One protocol', zh: '一套协议' } satisfies Bi,
 } as const
 
 export const DATA_HEAD = {
