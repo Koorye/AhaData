@@ -18,7 +18,7 @@ const robotPrimary = ROBO_COIN.links.find((link) => link.primary) ?? ROBO_COIN.l
       <article class="highlight-row">
         <div class="highlight-copy">
           <p class="highlight-kicker">{{ t(HUMAN_COIN.kicker) }}</p>
-          <h3 class="highlight-name">{{ HUMAN_COIN.name }}</h3>
+          <h3 class="highlight-name"><img :src="'img/humancoin-wordmark.png'" :alt="HUMAN_COIN.name" /></h3>
           <p class="highlight-lede">{{ t(HUMAN_COIN.lede) }}</p>
 
           <dl class="highlight-stats">
@@ -70,7 +70,7 @@ const robotPrimary = ROBO_COIN.links.find((link) => link.primary) ?? ROBO_COIN.l
 
         <div class="highlight-copy">
           <p class="highlight-kicker">{{ t(ROBO_COIN.kicker) }}</p>
-          <h3 class="highlight-name">{{ ROBO_COIN.name }}</h3>
+          <h3 class="highlight-name"><img :src="'img/robocoin-wordmark.png'" :alt="ROBO_COIN.name" /></h3>
           <p class="highlight-lede">{{ t(ROBO_COIN.lede) }}</p>
 
           <dl class="highlight-stats">
@@ -140,12 +140,16 @@ const robotPrimary = ROBO_COIN.links.find((link) => link.primary) ?? ROBO_COIN.l
 
 .highlight-name {
   margin-top: 0.35rem;
-  font-family: var(--ff-display);
-  font-size: clamp(2.4rem, 1.7rem + 2.4vw, 3.6rem);
-  font-weight: 400;
-  letter-spacing: -0.055em;
-  line-height: 0.95;
-  color: var(--ink);
+  line-height: 0;
+}
+
+.highlight-name img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(2.5rem, 1.7rem + 2.2vw, 3.55rem);
+  object-fit: contain;
+  filter: var(--logo-filter);
 }
 
 .highlight-lede {

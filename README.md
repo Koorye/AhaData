@@ -113,7 +113,8 @@ pnpm build
 
 - BAAI 标志来自公开项目页。
 - Data 说明图由 HumanCOIN / RoboCOIN 项目资料提供。
-- Highlight 使用 HumanCOIN / RoboCOIN 论文封面图，与 Research 的 Data 图一致。
+- Highlight 使用 HumanCOIN / RoboCOIN 论文封面图，与 Research 的 Data 图一致；项目名称使用透明底 wordmark 图。
 - 封面左侧假人和右侧机器人使用 AI 生成的独立素材（`public/img/cover-mannequin.jpg` / `cover-robot-ai.jpg`）。
+- Highlight 项目 wordmark：`public/img/humancoin-wordmark.png` / `robocoin-wordmark.png`。
 - 合作方名单与 logo 来自 HumanCOIN / RoboCOIN 项目页的公开合作标识。
 - Jost / Montserrat 为 SIL Open Font License，woff2 取自 HumanCOIN 仓库。
