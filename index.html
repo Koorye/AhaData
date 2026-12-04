@@ -71,6 +71,17 @@
       name="twitter:description"
       content="Aha Data for Aha Moment. Human intent and robot action, recorded as one signal."
     />
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "source": "list",
+            "urls": ["research.html", "member.html", "partners.html"],
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>

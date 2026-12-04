@@ -21,6 +21,23 @@ const BAAI_MARK = 'img/baai-mark.png'
 const GITHUB = SITE.github
 
 const menuOpen = ref(false)
+let navigating = false
+
+function onInternalNav(event: MouseEvent, href: string) {
+  if (navigating) return
+  if (event.defaultPrevented || event.button !== 0) return
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  if (!href || href.startsWith('#')) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  event.preventDefault()
+  navigating = true
+  menuOpen.value = false
+  document.documentElement.classList.add('is-navigating')
+  window.setTimeout(() => {
+    window.location.href = href
+  }, 170)
+}
 
 const themeLabel = computed(() =>
   t(resolved.value === 'dark' ? UI.themeToLight : UI.themeToDark),
@@ -35,14 +52,25 @@ function onKey(event: KeyboardEvent) {
   if (event.key === 'Escape') closeMenu()
 }
 
-onMounted(() => document.addEventListener('keydown', onKey))
-onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
+function resetNavigation() {
+  navigating = false
+  document.documentElement.classList.remove('is-navigating')
+}
+
+onMounted(() => {
+  document.addEventListener('keydown', onKey)
+  window.addEventListener('pageshow', resetNavigation)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKey)
+  window.removeEventListener('pageshow', resetNavigation)
+})
 </script>
 
 <template>
   <header class="nav" :class="{ 'is-scrolled': !atTop }">
     <div class="nav__inner">
-      <a class="nav__brand" href="./" :aria-label="`${SITE.group} home`">
+      <a class="nav__brand" href="./" :aria-label="`${SITE.group} home`" @click="onInternalNav($event, './')">
         <img class="nav__logo" :src="BAAI_MARK" alt="BAAI" />
         <span class="nav__rule" aria-hidden="true" />
         <span class="nav__name">AhaData</span>
@@ -55,6 +83,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
           :key="item.id"
           :href="item.href"
           :class="{ 'is-active': active === item.id }"
+          @click="onInternalNav($event, item.href)"
           :aria-current="active === item.id ? 'true' : undefined"
         >{{ t(item.label) }}</a>
       </nav>
@@ -113,7 +142,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
           :key="item.id"
           :href="item.href"
           :aria-current="active === item.id ? 'true' : undefined"
-          @click="closeMenu"
+          @click="onInternalNav($event, item.href); closeMenu()"
         >{{ t(item.label) }}</a>
       </div>
     </transition>

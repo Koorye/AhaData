@@ -17,12 +17,15 @@ Footer             品牌 + HumanCOIN / RoboCOIN / GitHub
 ```
 
 - 首页是一个完整 cover：slogan + Observe/Intent/Act 视觉带 + Highlight；不放 Data / Member / Partners 的完整内容。
-- 页面加载时先在**正常位置**显示 cover 视觉：只有 AI 假人、机器人、直线轨道和 z 环，不显示标题、导航和底部内容。
+- 首次进入首页时，先在**正常位置**显示 cover 视觉：只有 AI 假人、机器人、直线轨道和 z 环，不显示标题、导航和底部内容。完成后在 sessionStorage 记标记，站内切回首页时直接显示文字，不再重播加载。
 - 三个同心环在 0.12s / 0.42s / 0.72s 逐个出现，每环各有一个发光点旋转。
 - 图片和字体就绪后，标题、标签、导航、底部数据和 Highlight 淡入；视觉不移动、不缩放，一直在最终位置；滚动解锁。
 - 最终 cover 不再强制 100vh，高度由内容决定（1440 约 620px），避免上下大面积留白。
 - Research 只保留 Data；Impact、下载趋势、登记地图和使用清单已移除。
 - 导航为 **Home / Research / Member / Partners**；品牌标也回首页。
+- MPA 站内跳转先覆盖一层纸色 veil，约 170ms 后导航；新页面 body 做 200ms 淡入，避免白屏闪烁。
+- 支持 Speculation Rules 的浏览器会在 hover 时预渲染 Research / Member / Partners，点击时更快。
+- `html { scrollbar-gutter: stable; }`，避免不同页面滚动条出现/消失导致正文和导航横向抖动。
 - Highlight 沿用 Data 的左右交替布局：一段文字 + 一张横向画面 + 三个数字。
 
 ## 技术选择

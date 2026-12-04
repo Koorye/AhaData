@@ -32,6 +32,17 @@
         } catch {}
       })()
     </script>
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "source": "list",
+            "urls": ["./", "member.html", "partners.html"],
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
   </head>
   <body data-page="research">
     <div id="app"></div>

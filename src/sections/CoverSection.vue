@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { BELIEF, HUMAN_COIN, ROBO_COIN, SLOGAN } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 
-const props = defineProps<{ ready: boolean }>()
+const props = defineProps<{ ready: boolean; revisit?: boolean }>()
 const emit = defineEmits<{ ready: [] }>()
 const { t } = useI18n()
 
@@ -28,6 +28,11 @@ function wait(ms: number) {
 }
 
 onMounted(async () => {
+  if (props.revisit) {
+    emit('ready')
+    return
+  }
+
   const start = performance.now()
   const images = [humanImage.value, robotImage.value]
     .filter((image): image is HTMLImageElement => Boolean(image))
@@ -46,7 +51,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section id="top" class="cover" :class="{ 'is-ready': props.ready }">
+  <section id="top" class="cover" :class="{ 'is-ready': props.ready, 'is-revisit': props.revisit }">
     <div class="shell cover__head">
       <p class="kicker">{{ SLOGAN.kicker }}</p>
 
@@ -319,6 +324,12 @@ onMounted(async () => {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.72);
   animation: ring-in 0.7s var(--ease) forwards;
+}
+
+.cover.is-revisit .cover__ring {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: none;
 }
 
 .cover__ring--1 {

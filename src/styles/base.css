@@ -1,3 +1,27 @@
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Paper veil while an MPA navigation is in flight. */
+html.is-navigating::before {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  background: var(--paper);
+  content: '';
+  pointer-events: none;
+  animation: nav-veil-in 0.16s var(--ease) both;
+}
+
+@keyframes nav-veil-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ============================================================
    Base: reset, document rhythm, shared primitives
    ============================================================ */
@@ -10,6 +34,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  background: var(--paper);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 18px);
 }
@@ -30,6 +55,7 @@ html {
 body {
   margin: 0;
   background: var(--paper);
+  animation: page-reveal 0.2s var(--ease) both;
   color: var(--ink-body);
   font-family: var(--ff-sans);
   font-size: var(--fs-body);
@@ -40,6 +66,15 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+}
+
+@keyframes page-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 img,

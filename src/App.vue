@@ -8,16 +8,34 @@ import HighlightSection from '@/sections/HighlightSection.vue'
 import SiteFooter from '@/sections/SiteFooter.vue'
 
 const { t } = useI18n()
-const ready = ref(false)
+const INTRO_KEY = 'ahadata-cover-intro-seen'
+
+function hasSeenCover() {
+  try {
+    return sessionStorage.getItem(INTRO_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+const revisit = hasSeenCover()
+const ready = ref(revisit)
 let scrollbarGap = 0
 
 function onCoverReady() {
+  if (ready.value) return
   ready.value = true
   document.body.style.overflow = ''
   document.body.style.paddingRight = ''
+  try {
+    sessionStorage.setItem(INTRO_KEY, '1')
+  } catch {
+    // sessionStorage can be unavailable in private contexts.
+  }
 }
 
 onMounted(() => {
+  if (ready.value) return
   scrollbarGap = Math.max(0, window.innerWidth - document.documentElement.clientWidth)
   document.body.style.overflow = 'hidden'
   if (scrollbarGap > 0) document.body.style.paddingRight = `${scrollbarGap}px`
@@ -40,7 +58,7 @@ onBeforeUnmount(() => {
     <SiteNav active="home" />
 
     <main id="main">
-      <CoverSection :ready="ready" @ready="onCoverReady" />
+      <CoverSection :ready="ready" :revisit="revisit" @ready="onCoverReady" />
 
       <div class="after-cover" :aria-hidden="!ready">
         <HighlightSection />
