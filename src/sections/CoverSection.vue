@@ -63,6 +63,7 @@ onMounted(async () => {
         <span class="cover__frame">
           <img
             ref="humanImage"
+            fetchpriority="high"
             :src="'img/cover-mannequin.jpg'"
             alt="Featureless mannequin wearing an EEG headband and a sensor glove"
           />
@@ -108,6 +109,7 @@ onMounted(async () => {
         <span class="cover__frame">
           <img
             ref="robotImage"
+            fetchpriority="high"
             :src="'img/cover-robot-ai.jpg'"
             alt="White bimanual humanoid robot on a coral background"
           />
