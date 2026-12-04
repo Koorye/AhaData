@@ -59,10 +59,15 @@ export const SLOGAN = {
   } satisfies Bi,
   footLeft: { en: 'Human intent / Robot action', zh: '人类意图 / 机器人动作' } satisfies Bi,
   footRight: { en: 'One protocol', zh: '同一套协议' } satisfies Bi,
+  next: { en: 'Highlight', zh: '亮点' } satisfies Bi,
 }
 
 export const BELIEF = {
   kicker: { en: 'What we believe', zh: '我们相信' } satisfies Bi,
+  statement: {
+    en: 'Human intent is recorded before action. Robot action travels across bodies.',
+    zh: '人的意图在动作之前被记录，机器人的动作跨越不同身体。',
+  } satisfies Bi,
   caption: {
     en: 'HumanCOIN records the middle. RoboCOIN makes the action plural.',
     zh: 'HumanCOIN 记录中间层，RoboCOIN 让动作跨越不同身体。',

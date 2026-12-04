@@ -17,7 +17,7 @@ Footer             品牌 + HumanCOIN / RoboCOIN / GitHub
 ```
 
 - 首页是一个完整 cover：slogan + Observe/Intent/Act 视觉带 + Highlight；不放 Data / Member / Partners 的完整内容。
-- 页面加载时先显示 cover 视觉（人像、机器人、轨道），中央轨道点旋转；图片就绪后标题、标签、导航、Highlight 和页脚才淡入。
+- 页面加载时先显示 cover 视觉（人像、机器人、直线轨道、z 环）；三个同心环在 0.12s / 0.42s / 0.72s 逐个出现，每环各有一个发光点旋转。图片和字体就绪后约 1.6s 再淡入标题、标签、导航、底部数据和 Highlight，滚动解锁。
 - Research 只保留 Data；Impact、下载趋势、登记地图和使用清单已移除。
 - 导航为 **Research / Member / Partners**；品牌标回首页。
 - Highlight 沿用 Data 的左右交替布局：一段文字 + 一张横向画面 + 三个数字。
@@ -86,8 +86,9 @@ vite.config.ts                 base: './' + 4 个 HTML entry
 
 - 颜色、字号、间距、圆角、动效时长全部来自 `tokens.css`；强调色是低饱和雾蓝 / 灰青 / 燕麦。
 - 首页 cover：大字号 slogan + `Observe → z → Act` 视觉带（左侧无眼假人、右侧机器人、中央 z/clock）。
-- 加载时只显示两侧图像、细线和旋转发光轨道点；约 1.6s 后标题、标签、导航、Highlight、页脚淡入，滚动解锁。
-- 中央轨道点用 CSS `@keyframes` 旋转；loading 时约 2.2s/圈，ready 后放慢到 8s/圈；`prefers-reduced-motion` 下停止。
+- Cover 的左右图与正文同宽对齐，不再贴屏幕边缘；中间是一条完全水平的 Observe–z–Act 线。
+- z 上叠三个同心环，逐个出现；每个环有自己的发光点，分别以 2.2s / 3.1s / 4.2s 旋转。ready 后分别放慢到 7s / 9s / 11s；`prefers-reduced-motion` 下全部停止。
+- 顶部是 slogan、What we believe、右侧 belief statement；底部是 HumanCOIN / RoboCOIN 指标、caption 和 Highlight 入口。
 - Highlight 的图片不带框，文字在图片外；使用论文封面图，hover 恢复原色，不放大。
 - Research 的 Data 图片同样无框；hover 恢复原色，不放大。
 - Member 无头像、无卡片框；Partners 是一排三个的 logo 网格，名字在 logo 右侧；logo 和名称字号都放大了。
