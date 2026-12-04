@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { HERO, HIGHLIGHT } from '@/content'
+import { HERO, HIGHLIGHT, HUMAN_COIN, ROBO_COIN } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 import SectionHead from '@/components/SectionHead.vue'
 
 const { t } = useI18n()
-const side = ref<'human' | 'robot' | null>(null)
 const humanVideo = ref<HTMLVideoElement | null>(null)
 const robotVideo = ref<HTMLVideoElement | null>(null)
 const reducedMotion = ref(false)
@@ -13,6 +12,8 @@ let motionQuery: MediaQueryList | undefined
 
 const human = HERO.ends.human
 const robot = HERO.ends.robot
+const humanPrimary = HUMAN_COIN.links.find((link) => link.primary) ?? HUMAN_COIN.links[0]
+const robotPrimary = ROBO_COIN.links.find((link) => link.primary) ?? ROBO_COIN.links[0]
 
 function pauseVideos() {
   humanVideo.value?.pause()
@@ -20,11 +21,7 @@ function pauseVideos() {
 }
 
 function activate(which: 'human' | 'robot') {
-  side.value = which
-  if (reducedMotion.value) {
-    pauseVideos()
-    return
-  }
+  if (reducedMotion.value) return
   const current = which === 'human' ? humanVideo.value : robotVideo.value
   const other = which === 'human' ? robotVideo.value : humanVideo.value
   other?.pause()
@@ -33,11 +30,6 @@ function activate(which: 'human' | 'robot') {
     current.currentTime = 0
   } catch {}
   void current.play().catch(() => {})
-}
-
-function deactivate() {
-  side.value = null
-  pauseVideos()
 }
 
 function onMotionChange(event: MediaQueryListEvent) {
@@ -67,33 +59,41 @@ onBeforeUnmount(() => {
         :aside="HIGHLIGHT.aside"
       />
 
-      <div
-        class="projects"
-        :class="{ 'is-human': side === 'human', 'is-robot': side === 'robot' }"
-        @mouseleave="deactivate"
-      >
-        <a
-          class="project project--human"
-          :href="human.href"
-          target="_blank"
-          rel="noopener noreferrer"
-          @mouseenter="activate('human')"
-          @focus="activate('human')"
-          @blur="deactivate"
-        >
-          <span class="project__head">
-            <span class="project__meta">
-              <span class="project__index">{{ human.index }}</span>
-              <span class="project__eyebrow">{{ t(HERO.axis.left) }}</span>
-            </span>
-            <span class="project__hint">Film on hover</span>
-          </span>
+      <article class="highlight-row">
+        <div class="highlight-copy">
+          <p class="highlight-kicker">{{ t(HUMAN_COIN.kicker) }}</p>
+          <h3 class="highlight-name">{{ HUMAN_COIN.name }}</h3>
+          <p class="highlight-lede">{{ t(HUMAN_COIN.lede) }}</p>
 
-          <span class="project__media">
-            <img class="project__still" :src="human.media.poster" :alt="human.name" />
+          <dl class="highlight-stats">
+            <div v-for="stat in HUMAN_COIN.stats" :key="stat.value">
+              <dt>{{ stat.value }}</dt>
+              <dd>{{ t(stat.label) }}</dd>
+            </div>
+          </dl>
+
+          <a
+            class="highlight-link"
+            :href="humanPrimary.href"
+            target="_blank"
+            rel="noopener noreferrer"
+          >{{ t(humanPrimary.label) }} <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <figure class="highlight-figure">
+          <a
+            class="highlight-media"
+            :href="humanPrimary.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            @mouseenter="activate('human')"
+            @mouseleave="pauseVideos"
+            @focus="activate('human')"
+            @blur="pauseVideos"
+          >
+            <img :src="human.media.poster" :alt="HUMAN_COIN.name" />
             <video
               ref="humanVideo"
-              class="project__video"
               :src="human.media.src"
               :poster="human.media.poster"
               muted
@@ -103,40 +103,29 @@ onBeforeUnmount(() => {
               tabindex="-1"
               aria-hidden="true"
             />
-          </span>
+          </a>
+          <figcaption>
+            <span>{{ t(HUMAN_COIN.figure.caption) }}</span>
+            <span>{{ HUMAN_COIN.figure.meta }}</span>
+          </figcaption>
+        </figure>
+      </article>
 
-          <span class="project__body">
-            <span class="project__line">
-              <span class="project__name">{{ human.name }}</span>
-              <span class="project__stat">{{ human.stat }}</span>
-            </span>
-            <span class="project__note">{{ t(human.note) }}</span>
-            <span class="project__action">{{ t(HERO.visit) }} <span aria-hidden="true">↗</span></span>
-          </span>
-        </a>
-
-        <a
-          class="project project--robot"
-          :href="robot.href"
-          target="_blank"
-          rel="noopener noreferrer"
-          @mouseenter="activate('robot')"
-          @focus="activate('robot')"
-          @blur="deactivate"
-        >
-          <span class="project__head">
-            <span class="project__meta">
-              <span class="project__index">{{ robot.index }}</span>
-              <span class="project__eyebrow">{{ t(HERO.axis.right) }}</span>
-            </span>
-            <span class="project__hint">Film on hover</span>
-          </span>
-
-          <span class="project__media">
-            <img class="project__still" :src="robot.media.poster" :alt="robot.name" />
+      <article class="highlight-row highlight-row--reverse">
+        <figure class="highlight-figure">
+          <a
+            class="highlight-media"
+            :href="robotPrimary.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            @mouseenter="activate('robot')"
+            @mouseleave="pauseVideos"
+            @focus="activate('robot')"
+            @blur="pauseVideos"
+          >
+            <img :src="robot.media.poster" :alt="ROBO_COIN.name" />
             <video
               ref="robotVideo"
-              class="project__video"
               :src="robot.media.src"
               :poster="robot.media.poster"
               muted
@@ -146,18 +135,33 @@ onBeforeUnmount(() => {
               tabindex="-1"
               aria-hidden="true"
             />
-          </span>
+          </a>
+          <figcaption>
+            <span>{{ t(ROBO_COIN.figure.caption) }}</span>
+            <span>{{ ROBO_COIN.figure.meta }}</span>
+          </figcaption>
+        </figure>
 
-          <span class="project__body">
-            <span class="project__line">
-              <span class="project__name">{{ robot.name }}</span>
-              <span class="project__stat">{{ robot.stat }}</span>
-            </span>
-            <span class="project__note">{{ t(robot.note) }}</span>
-            <span class="project__action">{{ t(HERO.visit) }} <span aria-hidden="true">↗</span></span>
-          </span>
-        </a>
-      </div>
+        <div class="highlight-copy">
+          <p class="highlight-kicker">{{ t(ROBO_COIN.kicker) }}</p>
+          <h3 class="highlight-name">{{ ROBO_COIN.name }}</h3>
+          <p class="highlight-lede">{{ t(ROBO_COIN.lede) }}</p>
+
+          <dl class="highlight-stats">
+            <div v-for="stat in ROBO_COIN.stats" :key="stat.value">
+              <dt>{{ stat.value }}</dt>
+              <dd>{{ t(stat.label) }}</dd>
+            </div>
+          </dl>
+
+          <a
+            class="highlight-link"
+            :href="robotPrimary.href"
+            target="_blank"
+            rel="noopener noreferrer"
+          >{{ t(robotPrimary.label) }} <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
 
       <div class="highlight__foot">
         <a class="highlight__research" href="research.html">
@@ -170,83 +174,132 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.projects {
+.highlight-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.6vw, 2.1rem);
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(1.75rem, 5vw, 4.25rem);
+  align-items: center;
+  padding-block: clamp(2.1rem, 4.5vw, 3.25rem);
+  border-top: 1px solid var(--line);
 }
 
-.project {
-  display: flex;
-  flex-direction: column;
+.highlight-row:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.highlight-row--reverse .highlight-copy {
+  order: 2;
+}
+
+.highlight-row--reverse .highlight-figure {
+  order: 1;
+}
+
+.highlight-copy {
   min-width: 0;
+}
+
+.highlight-kicker {
+  font-family: var(--ff-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.highlight-name {
+  margin-top: 0.35rem;
+  font-family: var(--ff-display);
+  font-size: clamp(2.4rem, 1.7rem + 2.4vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
   color: var(--ink);
-  transition: opacity var(--dur-3) var(--ease);
 }
 
-.project__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--line);
+.highlight-lede {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
 }
 
-.project__meta {
+.highlight-stats {
   display: flex;
-  align-items: baseline;
-  gap: 0.55rem;
+  flex-wrap: wrap;
+  gap: 1rem 2.2rem;
+  margin: 1.4rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.highlight-stats div {
   min-width: 0;
 }
 
-.project__index {
+.highlight-stats dt {
+  font-family: var(--ff-display);
+  font-size: clamp(1.3rem, 1rem + 0.8vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.highlight-stats dd {
+  margin: 0.3rem 0 0;
   font-family: var(--ff-mono);
   font-size: 0.48rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--ink-mute);
 }
 
-.project__eyebrow {
-  overflow: hidden;
+.highlight-link {
+  display: inline-block;
+  margin-top: 1.15rem;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line-strong);
   font-family: var(--ff-mono);
   font-size: 0.54rem;
-  letter-spacing: 0.12em;
-  text-overflow: ellipsis;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  white-space: nowrap;
+  color: var(--ink-soft);
+  transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
 }
 
-.project--human .project__eyebrow {
+.highlight-link span {
   color: var(--c-blue);
+  transition: transform var(--dur-2) var(--ease);
 }
 
-.project--robot .project__eyebrow {
-  color: var(--c-teal);
+.highlight-link:hover {
+  color: var(--ink);
+  border-color: var(--ink-mute);
 }
 
-.project__hint {
-  flex: none;
-  font-family: var(--ff-mono);
-  font-size: 0.45rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
+.highlight-link:hover span {
+  transform: translate(2px, -2px);
 }
 
-.project__media {
+.highlight-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.highlight-media {
   position: relative;
   display: block;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 2.25 / 1;
   overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-md);
   background: var(--surface);
-  isolation: isolate;
 }
 
-.project__still,
-.project__video {
+.highlight-media img,
+.highlight-media video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -254,106 +307,40 @@ onBeforeUnmount(() => {
   object-fit: cover;
 }
 
-.project__still {
+.highlight-media img {
   z-index: 0;
-  opacity: 0.91;
-  filter: saturate(0.9) contrast(0.96) brightness(1.06);
-  transition: transform var(--dur-4) var(--ease), opacity var(--dur-3) var(--ease), filter var(--dur-3) var(--ease);
+  filter: saturate(0.9) contrast(0.96) brightness(1.05);
+  transition: transform var(--dur-4) var(--ease);
 }
 
-.project__video {
+.highlight-media video {
   z-index: 1;
   opacity: 0;
-  filter: saturate(0.96) contrast(0.94) brightness(1.12);
+  filter: saturate(0.95) contrast(0.94) brightness(1.1);
   transition: opacity var(--dur-3) var(--ease);
 }
 
-.project:hover .project__still,
-.project:focus-visible .project__still {
+.highlight-media:hover img,
+.highlight-media:focus-visible img {
+  transform: scale(1.012);
+}
+
+.highlight-media:hover video,
+.highlight-media:focus-visible video {
   opacity: 1;
-  transform: scale(1.015);
 }
 
-.projects.is-human .project--human .project__video,
-.projects.is-robot .project--robot .project__video {
-  opacity: 1;
-}
-
-.project__body {
+figcaption {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-top: 0.9rem;
-}
-
-.project__line {
-  display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-}
-
-.project__name {
-  font-family: var(--ff-display);
-  font-size: clamp(1.2rem, 1rem + 0.55vw, 1.4rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.project__stat {
-  font-family: var(--ff-display);
-  font-size: clamp(1.35rem, 1.05rem + 0.9vw, 1.7rem);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.project__note {
-  margin-top: 0.55rem;
+  gap: 0.4rem 1rem;
+  margin-top: 0.75rem;
   font-family: var(--ff-mono);
-  font-size: 0.55rem;
-  line-height: 1.55;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-}
-
-.project__action {
-  display: inline-block;
-  margin-top: 0.8rem;
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--line-strong);
-  font-family: var(--ff-mono);
-  font-size: 0.52rem;
+  font-size: 0.56rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-soft);
-  transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
-}
-
-.project__action span {
-  display: inline-block;
   color: var(--ink-mute);
-  transition: transform var(--dur-2) var(--ease);
-}
-
-.project:hover .project__action,
-.project:focus-visible .project__action {
-  color: var(--ink);
-  border-color: var(--ink-mute);
-}
-
-.project:hover .project__action span,
-.project:focus-visible .project__action span {
-  transform: translate(2px, -2px);
-}
-
-.projects.is-human .project--robot,
-.projects.is-robot .project--human {
-  opacity: 0.56;
 }
 
 .highlight__foot {
@@ -361,7 +348,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 1.3rem;
+  margin-top: 0.4rem;
   padding-top: 0.8rem;
   border-top: 1px solid var(--line);
   font-family: var(--ff-mono);
@@ -405,28 +392,39 @@ onBeforeUnmount(() => {
   content: '';
 }
 
-@media (max-width: 760px) {
-  .projects {
+@media (max-width: 900px) {
+  .highlight-row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.6rem;
+    gap: 1.5rem;
+    padding-block: 2rem;
   }
 
-  .project__hint {
-    display: none;
+  .highlight-row--reverse .highlight-copy,
+  .highlight-row--reverse .highlight-figure {
+    order: 0;
   }
 
+  .highlight-media {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+@media (max-width: 640px) {
   .highlight__foot {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.55rem;
   }
+
+  .highlight-stats {
+    gap: 0.9rem 1.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project__still,
-  .project__video,
-  .project__action,
-  .project__action span,
+  .highlight-media img,
+  .highlight-media video,
+  .highlight-link span,
   .highlight__research span {
     transition: none;
   }

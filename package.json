@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "downloads:sync": "node scripts/fetch-download-trends.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
     "vue": "^3.5.13"

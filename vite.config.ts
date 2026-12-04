@@ -25,7 +25,6 @@ export default defineConfig({
         research: page('./research.html'),
         member: page('./member.html'),
         partners: page('./partners.html'),
-        usage: page('./usage/index.html'),
       },
     },
   },
