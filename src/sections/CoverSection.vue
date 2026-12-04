@@ -148,7 +148,7 @@ onMounted(async () => {
 .cover {
   display: flex;
   flex-direction: column;
-  min-height: min(820px, calc(100svh - var(--nav-h)));
+  min-height: 0;
   padding-block: clamp(2rem, 4.5vh, 3.5rem) clamp(1.4rem, 3vh, 2rem);
   background: var(--hero-gradient);
   border-bottom: 1px solid var(--line);
@@ -553,6 +553,57 @@ onMounted(async () => {
   pointer-events: none;
 }
 
+.cover__stage {
+  view-transition-name: cover-stage;
+}
+
+.cover:not(.is-ready) .cover__stage {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  width: 100vw;
+  max-width: none;
+  height: 100svh;
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: minmax(0, 32vw) minmax(0, 1fr) minmax(0, 32vw);
+  gap: 0;
+  background: var(--paper);
+}
+
+.cover:not(.is-ready) .cover__portrait {
+  width: 100%;
+}
+
+.cover:not(.is-ready) .cover__rail {
+  height: 58vh;
+}
+
+.cover:not(.is-ready) .cover__ring--1 {
+  width: clamp(100px, 10vw, 140px);
+  height: clamp(100px, 10vw, 140px);
+}
+
+.cover:not(.is-ready) .cover__ring--2 {
+  width: clamp(170px, 17vw, 240px);
+  height: clamp(170px, 17vw, 240px);
+}
+
+.cover:not(.is-ready) .cover__ring--3 {
+  width: clamp(260px, 27vw, 390px);
+  height: clamp(260px, 27vw, 390px);
+}
+
+::view-transition-group(cover-stage) {
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
+}
+
 @keyframes ring-in {
   to {
     opacity: 1;
@@ -600,10 +651,6 @@ onMounted(async () => {
 }
 
 @media (max-width: 760px) {
-  .cover {
-    min-height: calc(100svh - var(--nav-h));
-  }
-
   .cover__subhead {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
@@ -619,6 +666,38 @@ onMounted(async () => {
 
   .cover__title {
     font-size: clamp(1.3rem, 5.7vw, 2.2rem);
+  }
+
+  .cover:not(.is-ready) .cover__stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 1.4rem;
+    padding: 2rem 1rem;
+  }
+
+  .cover:not(.is-ready) .cover__portrait {
+    width: min(40vw, 210px);
+  }
+
+  .cover:not(.is-ready) .cover__rail {
+    grid-column: 1 / -1;
+    height: 190px;
+  }
+
+  .cover:not(.is-ready) .cover__ring--1 {
+    width: 84px;
+    height: 84px;
+  }
+
+  .cover:not(.is-ready) .cover__ring--2 {
+    width: 124px;
+    height: 124px;
+  }
+
+  .cover:not(.is-ready) .cover__ring--3 {
+    width: 168px;
+    height: 168px;
   }
 
   .cover__stage {

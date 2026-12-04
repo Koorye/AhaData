@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { UI } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 import SiteNav from '@/components/SiteNav.vue'
@@ -7,12 +7,27 @@ import CoverSection from '@/sections/CoverSection.vue'
 import HighlightSection from '@/sections/HighlightSection.vue'
 import SiteFooter from '@/sections/SiteFooter.vue'
 
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (update: () => void | Promise<void>) => { finished: Promise<void> }
+}
+
 const { t } = useI18n()
 const ready = ref(false)
+const doc = document as ViewTransitionDocument
 
-function onCoverReady() {
+async function commitReady() {
   ready.value = true
   document.body.style.overflow = ''
+  await nextTick()
+}
+
+function onCoverReady() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (doc.startViewTransition && !reduced) {
+    doc.startViewTransition(commitReady)
+    return
+  }
+  void commitReady()
 }
 
 onMounted(() => {
