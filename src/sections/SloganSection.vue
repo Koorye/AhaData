@@ -47,7 +47,7 @@ const { t } = useI18n()
 .slogan__title {
   max-width: 9ch;
   font-size: clamp(3.4rem, 1.3rem + 6.5vw, 7.2rem);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.065em;
   line-height: 0.9;
   text-wrap: balance;

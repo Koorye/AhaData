@@ -57,7 +57,7 @@ const { t } = useI18n()
   margin-top: 0.6rem;
   font-family: var(--ff-display);
   font-size: clamp(1.9rem, 1.5rem + 1.3vw, 2.5rem);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 1;
   color: var(--ink);
@@ -89,7 +89,7 @@ const { t } = useI18n()
 .corpus__stat dd {
   margin: 0.2rem 0 0;
   font-size: 1.2rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.015em;
   color: var(--ink);
   font-variant-numeric: tabular-nums;

@@ -142,7 +142,7 @@ const robotPrimary = ROBO_COIN.links.find((link) => link.primary) ?? ROBO_COIN.l
   margin-top: 0.35rem;
   font-family: var(--ff-display);
   font-size: clamp(2.4rem, 1.7rem + 2.4vw, 3.6rem);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.055em;
   line-height: 0.95;
   color: var(--ink);
@@ -172,7 +172,7 @@ const robotPrimary = ROBO_COIN.links.find((link) => link.primary) ?? ROBO_COIN.l
 .highlight-stats dt {
   font-family: var(--ff-display);
   font-size: clamp(1.3rem, 1rem + 0.8vw, 1.65rem);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 1;
   color: var(--ink);
