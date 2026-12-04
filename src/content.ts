@@ -46,6 +46,7 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
+  { id: 'home', href: './', label: { en: 'Home', zh: '首页' } },
   { id: 'research', href: 'research.html', label: { en: 'Research', zh: '研究' } },
   { id: 'member', href: 'member.html', label: { en: 'Member', zh: '成员' } },
   { id: 'partners', href: 'partners.html', label: { en: 'Partners', zh: '合作' } },

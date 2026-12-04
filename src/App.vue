@@ -47,7 +47,7 @@ onBeforeUnmount(() => {
     :class="{ 'is-loading': !ready, 'is-ready': ready }"
     :aria-busy="!ready"
   >
-    <SiteNav />
+    <SiteNav active="home" />
 
     <main id="main">
       <CoverSection :ready="ready" @ready="onCoverReady" />

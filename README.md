@@ -22,7 +22,7 @@ Footer             品牌 + HumanCOIN / RoboCOIN / GitHub
 - 图片和字体就绪后，用 View Transition 将全屏视觉缩小并上移到正常正文宽度，同时淡入标题、标签、导航、底部数据和 Highlight；滚动解锁。
 - 最终 cover 不再强制 100vh，高度由内容决定（1440 约 620px），避免上下大面积留白。
 - Research 只保留 Data；Impact、下载趋势、登记地图和使用清单已移除。
-- 导航为 **Research / Member / Partners**；品牌标回首页。
+- 导航为 **Home / Research / Member / Partners**；品牌标也回首页。
 - Highlight 沿用 Data 的左右交替布局：一段文字 + 一张横向画面 + 三个数字。
 
 ## 技术选择
