@@ -59,7 +59,6 @@ src/
   styles/                      tokens.css, base.css
   assets/fonts/                jost / montserrat variable woff2
 public/
-  film/                        Highlight hover 影片与 poster
   img/                         标志、Data 说明图、logo
   favicon.svg
   .nojekyll
@@ -88,7 +87,7 @@ vite.config.ts                 base: './' + 4 个 HTML entry
 - 颜色、字号、间距、圆角、动效时长全部来自 `tokens.css`；强调色是低饱和雾蓝 / 灰青 / 燕麦。
 - 首页：大字号 slogan → 一条 `Human intent → One protocol → Robot action` 的 belief 桥接线 →
   HumanCOIN / RoboCOIN 左右交替的 highlight。
-- Highlight 的图片不带框，文字在图片外；hover 时在图片内播放 muted film。
+- Highlight 的图片不带框，文字在图片外；使用论文封面图，hover 恢复原色，不放大。
 - Research 的 Data 图片同样无框；hover 恢复原色，不放大。
 - Member 无头像、无卡片框；Partners 是一排四个的 logo 网格，名字在 logo 右侧。
 - Masthead 是全宽 header，品牌与页面链接靠左，GitHub / 主题 / 语言靠右。
@@ -109,7 +108,6 @@ pnpm build
 
 - BAAI 标志来自公开项目页。
 - Data 说明图由 HumanCOIN / RoboCOIN 项目资料提供。
-- Highlight 使用项目影片的 poster；HumanCOIN 的 L3 左侧视角片段与 RoboCOIN overview 片段，
-  截取 6s / 5s，静音循环，自托管在 `public/film/`。
+- Highlight 使用 HumanCOIN / RoboCOIN 论文封面图，与 Research 的 Data 图一致。
 - 合作方名单与 logo 来自 HumanCOIN / RoboCOIN 项目页的公开合作标识。
 - Jost / Montserrat 为 SIL Open Font License，woff2 取自 HumanCOIN 仓库。

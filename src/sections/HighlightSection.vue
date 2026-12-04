@@ -1,52 +1,12 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { HERO, HIGHLIGHT, HUMAN_COIN, ROBO_COIN } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 import SectionHead from '@/components/SectionHead.vue'
 
 const { t } = useI18n()
-const humanVideo = ref<HTMLVideoElement | null>(null)
-const robotVideo = ref<HTMLVideoElement | null>(null)
-const reducedMotion = ref(false)
-let motionQuery: MediaQueryList | undefined
 
-const human = HERO.ends.human
-const robot = HERO.ends.robot
 const humanPrimary = HUMAN_COIN.links.find((link) => link.primary) ?? HUMAN_COIN.links[0]
 const robotPrimary = ROBO_COIN.links.find((link) => link.primary) ?? ROBO_COIN.links[0]
-
-function pauseVideos() {
-  humanVideo.value?.pause()
-  robotVideo.value?.pause()
-}
-
-function activate(which: 'human' | 'robot') {
-  if (reducedMotion.value) return
-  const current = which === 'human' ? humanVideo.value : robotVideo.value
-  const other = which === 'human' ? robotVideo.value : humanVideo.value
-  other?.pause()
-  if (!current) return
-  try {
-    current.currentTime = 0
-  } catch {}
-  void current.play().catch(() => {})
-}
-
-function onMotionChange(event: MediaQueryListEvent) {
-  reducedMotion.value = event.matches
-  if (event.matches) pauseVideos()
-}
-
-onMounted(() => {
-  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-  reducedMotion.value = motionQuery.matches
-  motionQuery.addEventListener('change', onMotionChange)
-})
-
-onBeforeUnmount(() => {
-  motionQuery?.removeEventListener('change', onMotionChange)
-  pauseVideos()
-})
 </script>
 
 <template>
@@ -86,23 +46,8 @@ onBeforeUnmount(() => {
             :href="humanPrimary.href"
             target="_blank"
             rel="noopener noreferrer"
-            @mouseenter="activate('human')"
-            @mouseleave="pauseVideos"
-            @focus="activate('human')"
-            @blur="pauseVideos"
           >
-            <img :src="human.media.poster" :alt="HUMAN_COIN.name" />
-            <video
-              ref="humanVideo"
-              :src="human.media.src"
-              :poster="human.media.poster"
-              muted
-              loop
-              playsinline
-              preload="none"
-              tabindex="-1"
-              aria-hidden="true"
-            />
+            <img :src="HUMAN_COIN.src" :alt="t(HUMAN_COIN.figure.alt)" />
           </a>
           <figcaption>
             <span>{{ t(HUMAN_COIN.figure.caption) }}</span>
@@ -118,23 +63,8 @@ onBeforeUnmount(() => {
             :href="robotPrimary.href"
             target="_blank"
             rel="noopener noreferrer"
-            @mouseenter="activate('robot')"
-            @mouseleave="pauseVideos"
-            @focus="activate('robot')"
-            @blur="pauseVideos"
           >
-            <img :src="robot.media.poster" :alt="ROBO_COIN.name" />
-            <video
-              ref="robotVideo"
-              :src="robot.media.src"
-              :poster="robot.media.poster"
-              muted
-              loop
-              playsinline
-              preload="none"
-              tabindex="-1"
-              aria-hidden="true"
-            />
+            <img :src="ROBO_COIN.src" :alt="t(ROBO_COIN.figure.alt)" />
           </a>
           <figcaption>
             <span>{{ t(ROBO_COIN.figure.caption) }}</span>
@@ -291,43 +221,23 @@ onBeforeUnmount(() => {
 }
 
 .highlight-media {
-  position: relative;
   display: block;
-  aspect-ratio: 2.25 / 1;
+  aspect-ratio: 2.75 / 1;
   overflow: hidden;
   background: var(--surface);
 }
 
-.highlight-media img,
-.highlight-media video {
-  position: absolute;
-  inset: 0;
+.highlight-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.highlight-media img {
-  z-index: 0;
-  filter: saturate(0.9) contrast(0.96) brightness(1.05);
-  transition: transform var(--dur-4) var(--ease);
-}
-
-.highlight-media video {
-  z-index: 1;
-  opacity: 0;
-  filter: saturate(0.95) contrast(0.94) brightness(1.1);
-  transition: opacity var(--dur-3) var(--ease);
+  filter: var(--cover-filter);
+  transition: filter var(--dur-3) var(--ease);
 }
 
 .highlight-media:hover img,
 .highlight-media:focus-visible img {
-  transform: scale(1.012);
-}
-
-.highlight-media:hover video,
-.highlight-media:focus-visible video {
-  opacity: 1;
+  filter: none;
 }
 
 figcaption {
@@ -403,10 +313,6 @@ figcaption {
   .highlight-row--reverse .highlight-figure {
     order: 0;
   }
-
-  .highlight-media {
-    aspect-ratio: 2 / 1;
-  }
 }
 
 @media (max-width: 640px) {
@@ -423,7 +329,6 @@ figcaption {
 
 @media (prefers-reduced-motion: reduce) {
   .highlight-media img,
-  .highlight-media video,
   .highlight-link span,
   .highlight__research span {
     transition: none;

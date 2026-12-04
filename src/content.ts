@@ -93,60 +93,13 @@ export const HIGHLIGHT = {
 
 
 export const HERO = {
-  kicker: 'BAAI · AHADATA GROUP',
-  title: {
-    en: 'A team for human and robot data.',
-    zh: '一个做人类与机器人数据的团队。',
-  } satisfies Bi,
-  lede: {
-    en: 'AhaData Group is a research team at BAAI. We build HumanCOIN and RoboCOIN — the physiological and physical sides of manipulation, recorded under one protocol.',
-    zh: 'AhaData Group 是 BAAI 的一支研究团队。我们构建 HumanCOIN 与 RoboCOIN，记录操作中人的生理侧与真机的物理侧，并让它们共用一套协议。',
-  } satisfies Bi,
   philosophy: {
     en: 'Real robot + human · Physical + physiological',
     zh: '真机 + 人类 · 物理 + 生理',
   } satisfies Bi,
-  visit: { en: 'Visit site', zh: '访问站点' } satisfies Bi,
-  hoverHint: { en: 'Hover for film', zh: '悬停看片' } satisfies Bi,
-  filmLabel: { en: 'Dataset film', zh: '数据影片' } satisfies Bi,
-  axis: {
-    left: { en: 'Human · Physiological', zh: '人 · 生理' } satisfies Bi,
-    right: { en: 'Real robot · Physical', zh: '真机 · 物理' } satisfies Bi,
-    center: { en: 'One clock', zh: '一个时钟' } satisfies Bi,
-  },
   intent: { en: 'Human intent', zh: '人类意图' } satisfies Bi,
   action: { en: 'Robot action', zh: '机器人动作' } satisfies Bi,
   protocol: { en: 'One protocol', zh: '一套协议' } satisfies Bi,
-  ends: {
-    human: {
-      index: '01',
-      name: 'HumanCOIN',
-      stat: '12,500 h',
-      note: {
-        en: '3 tiers · gaze · sEMG · EEG · glove',
-        zh: '三层 · 注视 · 肌电 · 脑电 · 手套',
-      } satisfies Bi,
-      href: SITE.humancoin,
-      media: {
-        src: 'film/humancoin-hover.mp4',
-        poster: 'film/humancoin-hover.jpg',
-      },
-    },
-    robot: {
-      index: '02',
-      name: 'RoboCOIN',
-      stat: '180K+',
-      note: {
-        en: '15 platforms · 421 tasks · real robots',
-        zh: '15 个平台 · 421 个任务 · 真机',
-      } satisfies Bi,
-      href: SITE.robocoin,
-      media: {
-        src: 'film/robocoin-hover.mp4',
-        poster: 'film/robocoin-hover.jpg',
-      },
-    },
-  },
 } as const
 
 export const DATA_HEAD = {
