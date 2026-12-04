@@ -89,7 +89,7 @@ vite.config.ts                 base: './' + 4 个 HTML entry
   HumanCOIN / RoboCOIN 左右交替的 highlight。
 - Highlight 的图片不带框，文字在图片外；使用论文封面图，hover 恢复原色，不放大。
 - Research 的 Data 图片同样无框；hover 恢复原色，不放大。
-- Member 无头像、无卡片框；Partners 是一排四个的 logo 网格，名字在 logo 右侧。
+- Member 无头像、无卡片框；Partners 是一排三个的 logo 网格，名字在 logo 右侧；logo 和名称字号都放大了。
 - Masthead 是全宽 header，品牌与页面链接靠左，GitHub / 主题 / 语言靠右。
 - 页脚只保留 HumanCOIN / RoboCOIN / GitHub。
 

@@ -314,8 +314,8 @@ export const PARTNERS = {
   kicker: { en: 'Partners', zh: '合作' } satisfies Bi,
   title: { en: 'Built together.', zh: '一起完成。' } satisfies Bi,
   lede: {
-    en: '12 universities and 34 companies. Four across, logos where available.',
-    zh: '12 所高校、34 家企业。每排四个，优先使用机构 logo。',
+    en: '12 universities and 34 companies. Three across, with larger marks and names.',
+    zh: '12 所高校、34 家企业。每排三个，logo 与名称更大。',
   } satisfies Bi,
   groups: [
     {
