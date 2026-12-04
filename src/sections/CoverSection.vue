@@ -35,7 +35,7 @@ onMounted(async () => {
 
   await Promise.race([
     Promise.all([...images, document.fonts.ready]),
-    wait(4200),
+    wait(3000),
   ])
 
   const minimum = 1600
