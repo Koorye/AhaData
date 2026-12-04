@@ -35,6 +35,7 @@ function wait(ms: number) {
 let flowFrame = 0
 let flowStarted = 0
 let flowVisible = true
+let profileTimer = 0
 
 type FlowProfile = {
   cycle: number
@@ -56,6 +57,8 @@ const SLOW_PROFILE: FlowProfile = {
   holdEnd: 1800,
   reachRobot: 3200,
 }
+
+const FLOW_END_FADE = 260
 
 let flowProfile: FlowProfile = props.revisit ? SLOW_PROFILE : FAST_PROFILE
 
@@ -136,6 +139,10 @@ function onFlowFrame(now: number) {
     x = 50 + eased * 50
     opacity = 1
     scale = 1 + Math.sin(progress * Math.PI) * 0.08
+  } else if (elapsed < flowProfile.reachRobot + FLOW_END_FADE) {
+    x = 100
+    opacity = 1 - (elapsed - flowProfile.reachRobot) / FLOW_END_FADE
+    scale = 0.9
   } else {
     x = 100
     opacity = 0
@@ -204,10 +211,14 @@ watch(
   () => props.ready,
   (isReady) => {
     if (!isReady || flowProfile === SLOW_PROFILE) return
-    flowProfile = SLOW_PROFILE
-    measureRingTimings()
-    // Keep the completed launch parked at the robot while the slow profile loads.
-    flowStarted = performance.now() - flowProfile.reachRobot
+    const switchToSlow = () => {
+      if (flowProfile === SLOW_PROFILE) return
+      flowProfile = SLOW_PROFILE
+      measureRingTimings()
+      // Keep the completed launch parked at the robot while the slow profile loads.
+      flowStarted = performance.now() - flowProfile.reachRobot
+    }
+    profileTimer = window.setTimeout(switchToSlow, FLOW_END_FADE + 30)
   },
 )
 
@@ -220,6 +231,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   stopFlow()
+  window.clearTimeout(profileTimer)
   document.removeEventListener('visibilitychange', onVisibilityChange)
   window.removeEventListener('resize', onResize)
 })
@@ -239,7 +251,7 @@ onMounted(async () => {
     wait(4200),
   ])
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const firstLaunchDone = wait(reduced ? 500 : FAST_PROFILE.reachRobot + 180)
+  const firstLaunchDone = wait(reduced ? 500 : FAST_PROFILE.reachRobot)
 
   await Promise.all([assetsReady, firstLaunchDone])
   emit('ready')

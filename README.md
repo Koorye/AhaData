@@ -26,6 +26,7 @@ Footer             品牌 + HumanCOIN / RoboCOIN / GitHub
 - MPA 站内跳转先覆盖一层纸色 veil，约 170ms 后导航；新页面 body 做 200ms 淡入，避免白屏闪烁。
 - 支持 Speculation Rules 的浏览器会在 hover 时预渲染 Research / Member / Partners，点击时更快。
 - `html { scrollbar-gutter: stable; }`，避免不同页面滚动条出现/消失导致正文和导航横向抖动。
+- 导航背景按当前滚动位置在 cover 顶部蓝与 paper 之间插值，滚出 cover 后落到 paper。
 - Highlight 沿用 Data 的左右交替布局：一段文字 + 一张横向画面 + 三个数字。
 
 ## 技术选择

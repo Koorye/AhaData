@@ -42,6 +42,7 @@
     linear-gradient(180deg, #eef6fb 0%, #f8fbfd 54%, #ffffff 100%);
   --cover-flow-gradient:
     linear-gradient(180deg, #e0f0fb 0%, #eef8fe 46%, #fbfdff 78%, #ffffff 100%);
+  --cover-flow-top: #e0f0fb;
   --cover-aurora-a: rgba(78, 151, 199, 0.16);
   --cover-aurora-b: rgba(112, 178, 217, 0.11);
   --cover-aurora-c: rgba(146, 198, 228, 0.08);
@@ -120,6 +121,7 @@ html[data-theme='dark'] {
     linear-gradient(180deg, #0e1a24 0%, #0b141d 54%, #0b131b 100%);
   --cover-flow-gradient:
     linear-gradient(180deg, #0e283c 0%, #0c1e2d 52%, #0b161f 78%, #0b131b 100%);
+  --cover-flow-top: #0e283c;
   --cover-aurora-a: rgba(55, 132, 181, 0.22);
   --cover-aurora-b: rgba(68, 148, 192, 0.14);
   --cover-aurora-c: rgba(32, 87, 126, 0.10);

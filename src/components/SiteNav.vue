@@ -16,6 +16,35 @@ const { resolved, toggle: toggleTheme } = useTheme()
 const props = withDefaults(defineProps<{ active?: string }>(), { active: '' })
 const { progress, atTop } = useScrollSpy([])
 const active = computed(() => props.active)
+const navEl = ref<HTMLElement | null>(null)
+const navSurface = ref('var(--paper)')
+let surfaceFrame = 0
+
+function updateNavSurface() {
+  cancelAnimationFrame(surfaceFrame)
+  surfaceFrame = requestAnimationFrame(() => {
+    const cover = document.querySelector<HTMLElement>('#top')
+    if (!cover) {
+      navSurface.value = 'var(--paper)'
+      return
+    }
+
+    const navHeight = navEl.value?.offsetHeight ?? 68
+    const sampleY = navHeight * 0.5
+    const rect = cover.getBoundingClientRect()
+
+    if (rect.bottom <= sampleY) {
+      navSurface.value = 'var(--paper)'
+      return
+    }
+
+    const progress = Math.min(1, Math.max(0, (sampleY - rect.top) / rect.height))
+    const blue = Math.round((1 - progress) * 100)
+    navSurface.value = blue > 0
+      ? `color-mix(in srgb, var(--cover-flow-top) ${blue}%, var(--paper))`
+      : 'var(--paper)'
+  })
+}
 
 const BAAI_MARK = 'img/baai-mark.png'
 const GITHUB = SITE.github
@@ -60,15 +89,21 @@ function resetNavigation() {
 onMounted(() => {
   document.addEventListener('keydown', onKey)
   window.addEventListener('pageshow', resetNavigation)
+  window.addEventListener('scroll', updateNavSurface, { passive: true })
+  window.addEventListener('resize', updateNavSurface)
+  updateNavSurface()
 })
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKey)
   window.removeEventListener('pageshow', resetNavigation)
+  window.removeEventListener('scroll', updateNavSurface)
+  window.removeEventListener('resize', updateNavSurface)
+  cancelAnimationFrame(surfaceFrame)
 })
 </script>
 
 <template>
-  <header class="nav" :class="{ 'is-scrolled': !atTop }">
+  <header ref="navEl" class="nav" :class="{ 'is-scrolled': !atTop }" :style="{ '--nav-surface': navSurface }">
     <div class="nav__inner">
       <a class="nav__brand" href="./" :aria-label="`${SITE.group} home`" @click="onInternalNav($event, './')">
         <img class="nav__logo" :src="BAAI_MARK" alt="BAAI" />
@@ -156,7 +191,7 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: transparent;
+  background: var(--nav-surface, var(--paper));
   border-bottom: 1px solid transparent;
   transition: border-color var(--dur-2) var(--ease);
 }
