@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { HERO, HIGHLIGHT, HUMAN_COIN, ROBO_COIN } from '@/content'
 import { useI18n } from '@/composables/useI18n'
-import SectionHead from '@/components/SectionHead.vue'
 
 const { t } = useI18n()
 
@@ -12,12 +11,9 @@ const robotPrimary = ROBO_COIN.links.find((link) => link.primary) ?? ROBO_COIN.l
 <template>
   <section id="highlight" class="section highlight">
     <div class="shell">
-      <SectionHead
-        :num="HIGHLIGHT.num"
-        :kicker="HIGHLIGHT.kicker"
-        :title="HIGHLIGHT.title"
-        :aside="HIGHLIGHT.aside"
-      />
+      <header class="highlight__head">
+        <p class="kicker">{{ HIGHLIGHT.num }} / {{ t(HIGHLIGHT.kicker) }}</p>
+      </header>
 
       <article class="highlight-row">
         <div class="highlight-copy">
@@ -104,6 +100,10 @@ const robotPrimary = ROBO_COIN.links.find((link) => link.primary) ?? ROBO_COIN.l
 </template>
 
 <style scoped>
+.highlight__head {
+  margin-bottom: clamp(1.3rem, 2.5vw, 2rem);
+}
+
 .highlight-row {
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);

@@ -83,11 +83,6 @@ export const BELIEF = {
 export const HIGHLIGHT = {
   num: '02',
   kicker: { en: 'Highlight', zh: '亮点' } satisfies Bi,
-  title: { en: 'HumanCOIN + RoboCOIN.', zh: 'HumanCOIN + RoboCOIN。' } satisfies Bi,
-  aside: {
-    en: 'One human corpus, one robot corpus, one alignment.',
-    zh: '一个人数据集，一个机器人数据集，一套对齐。',
-  } satisfies Bi,
   research: { en: 'Read the research', zh: '查看研究' } satisfies Bi,
 }
 
