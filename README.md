@@ -114,7 +114,7 @@ pnpm build
 
 - `base: './'`，放在 `/AhaData/` 这类子路径下不用改配置。
 - `public/.nojekyll` 已加。
-- 线上：https://koorye.github.io/AhaData/
+- 线上：https://baai-ahadata.github.io/
 
 ## 素材来源
 
