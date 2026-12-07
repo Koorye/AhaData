@@ -182,6 +182,68 @@ figure {
   border-top: 1px solid var(--line);
 }
 
+/* ---- work rows ----
+   One work per row on the research page: the figure on the left, the copy on
+   the right, for every work — the corpora and the hardware alike. The figure
+   ratio is set per row, because a diagram, a grid of stills and a photograph
+   do not want the same box. */
+.work-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(1.75rem, 5vw, 4.25rem);
+  align-items: center;
+  padding-block: clamp(2.1rem, 4.5vw, 3.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.work-row:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.work-row__figure {
+  margin: 0;
+}
+
+.work-row__media {
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.work-row__media img {
+  width: 100%;
+  aspect-ratio: var(--media-ratio, 2.75 / 1);
+  object-fit: cover;
+  filter: var(--cover-filter);
+  transition: filter var(--dur-3) var(--ease);
+}
+
+.work-row:hover .work-row__media img {
+  filter: none;
+}
+
+.work-row figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-top: 0.75rem;
+  font-family: var(--ff-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+
+@media (max-width: 900px) {
+  .work-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    padding-block: 2rem;
+  }
+}
+
 /* ---- section head ---- */
 .section__head {
   display: grid;

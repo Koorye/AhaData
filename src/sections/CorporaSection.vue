@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { DATA_HEAD, HUMAN_COIN, ROBO_COIN } from '@/content'
+import { CORPORA, DATA_HEAD } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 import SectionHead from '@/components/SectionHead.vue'
-import CorpusText from '@/components/CorpusText.vue'
+import WorkText from '@/components/WorkText.vue'
 
 const { t } = useI18n()
 </script>
@@ -12,42 +12,23 @@ const { t } = useI18n()
     <div class="shell">
       <SectionHead v-bind="DATA_HEAD" />
 
-      <article v-reveal class="corpus">
-        <CorpusText :corpus="HUMAN_COIN" />
-        <figure class="corpus__figure">
-          <div class="corpus__img">
+      <article v-for="corpus in CORPORA" :key="corpus.id" v-reveal class="work-row">
+        <figure class="work-row__figure">
+          <div class="work-row__media">
             <img
-              :src="HUMAN_COIN.src"
-              :alt="t(HUMAN_COIN.figure.alt)"
+              :src="corpus.src"
+              :alt="t(corpus.figure.alt)"
               width="2071"
               height="747"
               loading="lazy"
             />
           </div>
           <figcaption>
-            <span>{{ t(HUMAN_COIN.figure.caption) }}</span>
-            <span>{{ HUMAN_COIN.figure.meta }}</span>
+            <span>{{ t(corpus.figure.caption) }}</span>
+            <span>{{ corpus.figure.meta }}</span>
           </figcaption>
         </figure>
-      </article>
-
-      <article v-reveal class="corpus corpus--reverse">
-        <figure class="corpus__figure">
-          <div class="corpus__img">
-            <img
-              :src="ROBO_COIN.src"
-              :alt="t(ROBO_COIN.figure.alt)"
-              width="2017"
-              height="723"
-              loading="lazy"
-            />
-          </div>
-          <figcaption>
-            <span>{{ t(ROBO_COIN.figure.caption) }}</span>
-            <span>{{ ROBO_COIN.figure.meta }}</span>
-          </figcaption>
-        </figure>
-        <CorpusText :corpus="ROBO_COIN" />
+        <WorkText :work="corpus" />
       </article>
     </div>
   </section>
@@ -56,75 +37,5 @@ const { t } = useI18n()
 <style scoped>
 .data {
   border-top: 0;
-}
-
-.corpus {
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(1.75rem, 5vw, 4.25rem);
-  align-items: center;
-  padding-block: clamp(2.1rem, 4.5vw, 3.25rem);
-  border-top: 1px solid var(--line);
-}
-
-.corpus:first-of-type {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.corpus__figure {
-  margin: 0;
-}
-
-.corpus__img {
-  overflow: hidden;
-  background: var(--surface);
-}
-
-.corpus__img img {
-  width: 100%;
-  aspect-ratio: 2.75 / 1;
-  object-fit: cover;
-  filter: var(--cover-filter);
-  transition: filter var(--dur-3) var(--ease);
-}
-
-.corpus:hover .corpus__img img {
-  filter: none;
-}
-
-figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.4rem 1rem;
-  margin-top: 0.75rem;
-  font-family: var(--ff-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-}
-
-.corpus--reverse .corpus__text {
-  order: 2;
-}
-
-.corpus--reverse .corpus__figure {
-  order: 1;
-}
-
-@media (max-width: 900px) {
-  .corpus {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.6rem;
-    padding-block: 2rem;
-  }
-  .corpus--reverse .corpus__text {
-    order: 0;
-  }
-  .corpus--reverse .corpus__figure {
-    order: 1;
-  }
 }
 </style>

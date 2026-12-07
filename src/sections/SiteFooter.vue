@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { FOOTER, SITE, UI } from '@/content'
 import { useI18n } from '@/composables/useI18n'
+import { sitePath } from '@/composables/useSitePath'
 
 const { t } = useI18n()
 const year = new Date().getFullYear()
@@ -17,7 +18,7 @@ function toTop() {
       <div class="footer__main">
         <div class="footer__brand-col">
           <div class="footer__brand">
-            <img :src="BAAI_MARK" alt="BAAI" />
+            <img :src="sitePath(BAAI_MARK)" alt="BAAI" />
             <span>AhaData</span>
           </div>
           <p class="footer__tagline">{{ t(FOOTER.tagline) }}</p>
@@ -27,7 +28,7 @@ function toTop() {
           <a
             v-for="link in FOOTER.links"
             :key="link.href"
-            :href="link.href"
+            :href="link.external ? link.href : sitePath(link.href)"
             :target="link.external ? '_blank' : undefined"
             :rel="link.external ? 'noopener noreferrer' : undefined"
           >{{ t(link.label) }}<span v-if="link.external" aria-hidden="true"> ↗</span></a>

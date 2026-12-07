@@ -10,6 +10,7 @@ import { NAV, SITE, UI } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 import { useScrollSpy } from '@/composables/useScrollSpy'
 import { useTheme } from '@/composables/useTheme'
+import { sitePath } from '@/composables/useSitePath'
 
 const { t, isZh, toggle: toggleLang } = useI18n()
 const { resolved, toggle: toggleTheme } = useTheme()
@@ -105,8 +106,8 @@ onBeforeUnmount(() => {
 <template>
   <header ref="navEl" class="nav" :class="{ 'is-scrolled': !atTop }" :style="{ '--nav-surface': navSurface }">
     <div class="nav__inner">
-      <a class="nav__brand" href="./" :aria-label="`${SITE.group} home`" @click="onInternalNav($event, './')">
-        <img class="nav__logo" :src="BAAI_MARK" alt="BAAI" />
+      <a class="nav__brand" :href="sitePath('./')" :aria-label="`${SITE.group} home`" @click="onInternalNav($event, sitePath('./'))">
+        <img class="nav__logo" :src="sitePath(BAAI_MARK)" alt="BAAI" />
         <span class="nav__rule" aria-hidden="true" />
         <span class="nav__name">AhaData</span>
         <span class="nav__group">GROUP</span>
@@ -116,9 +117,9 @@ onBeforeUnmount(() => {
         <a
           v-for="item in NAV"
           :key="item.id"
-          :href="item.href"
+          :href="sitePath(item.href)"
           :class="{ 'is-active': active === item.id }"
-          @click="onInternalNav($event, item.href)"
+          @click="onInternalNav($event, sitePath(item.href))"
           :aria-current="active === item.id ? 'true' : undefined"
         >{{ t(item.label) }}</a>
       </nav>
@@ -175,9 +176,9 @@ onBeforeUnmount(() => {
         <a
           v-for="item in NAV"
           :key="item.id"
-          :href="item.href"
+          :href="sitePath(item.href)"
           :aria-current="active === item.id ? 'true' : undefined"
-          @click="onInternalNav($event, item.href); closeMenu()"
+          @click="onInternalNav($event, sitePath(item.href)); closeMenu()"
         >{{ t(item.label) }}</a>
       </div>
     </transition>

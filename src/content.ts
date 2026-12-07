@@ -25,6 +25,14 @@ export const SITE = {
   humancoinDoc: 'https://flagopen.github.io/HumanCOIN-Doc/',
   arxiv: 'https://arxiv.org/abs/2611.26434',
   baai: 'https://www.baai.ac.cn/',
+  egocapture: 'https://github.com/EgoOneLabs/Ego-Capture',
+  egocaptureCalib: 'https://github.com/EgoOneLabs/Ego-Calib-Tools',
+  egocaptureReleases: 'https://github.com/EgoOneLabs/Ego-Capture/releases',
+  egocaptureTargets:
+    'https://github.com/EgoOneLabs/Ego-Capture/tree/main/docs/calibration-targets',
+  egocaptureDocs: 'https://github.com/EgoOneLabs/Ego-Capture/tree/main/docs',
+  egocalibRelease:
+    'https://github.com/EgoOneLabs/Ego-Calib-Tools/releases/tag/camera-easy-v1.9-bilingual',
 } as const
 
 export const UI = {
@@ -397,7 +405,407 @@ export const FOOTER = {
   links: [
     { label: { en: 'HumanCOIN', zh: 'HumanCOIN' }, href: SITE.humancoin, external: true },
     { label: { en: 'RoboCOIN', zh: 'RoboCOIN' }, href: SITE.robocoin, external: true },
+    { label: { en: 'Ego-Capture', zh: 'Ego-Capture' }, href: 'hardware/ego-capture.html' },
     { label: { en: 'GitHub', zh: 'GitHub' }, href: SITE.github, external: true },
   ] as FooterLink[],
   rights: { en: 'Human intent, robot action.', zh: '人的意图，机器人的动作。' } satisfies Bi,
+}
+
+/* ================================================================
+   Ego-Capture — the group's hardware work
+   ----------------------------------------------------------------
+   A small project page of its own, plus one row on the research
+   page. The copy is outward-facing: concept, technical detail and
+   the community around the repository, not an operating manual.
+   ================================================================ */
+
+/** The fields a work row needs; HUMAN_COIN and ROBO_COIN satisfy it too. */
+export interface WorkCopy {
+  kicker: Bi
+  name: string
+  lede: Bi
+  stats: CorpusStat[]
+  links: CorpusLink[]
+}
+
+export interface HardwareWork extends WorkCopy {
+  id: string
+  figure: CorpusFigure
+  src: string
+}
+
+export const HARDWARE: HardwareWork = {
+  id: 'ego-capture',
+  kicker: { en: 'Work 03 — Hardware', zh: '工作 03 — 硬件' },
+  name: 'Ego-Capture',
+  lede: {
+    en: 'An open stereo headband for egocentric capture: a commodity UVC module, a printed shell and an Android phone, with the capture app, the calibration toolkit and the CAD published alongside.',
+    zh: '一台可自行装配的第一人称双目头环：通用 UVC 模组、3D 打印外壳与一台 Android 手机；采集 App、标定工具与结构文件一并公开。',
+  },
+  stats: [
+    { value: '2 × 1920×1080', label: { en: 'Stereo views', zh: '双目画面' } },
+    { value: 'USB-C · UVC', label: { en: 'No driver', zh: '免驱动' } },
+    { value: 'STEP + STL', label: { en: 'Printed shell', zh: '打印外壳' } },
+  ],
+  links: [
+    { label: { en: 'Project page', zh: '项目页' }, href: 'hardware/ego-capture.html', primary: true },
+    { label: { en: 'GitHub', zh: 'GitHub' }, href: SITE.egocapture, external: true },
+  ],
+  figure: {
+    alt: {
+      en: 'Ego-Capture headband: a printed frame with two cameras on the front and the BAAI mark',
+      zh: 'Ego-Capture 头环：打印框架正面装有两颗相机，印有 BAAI 标志',
+    },
+    caption: {
+      en: 'Fig. 03 — The trial build: printed frame, two cameras',
+      zh: '图 03 — 试装件：打印框架与两颗相机',
+    },
+    meta: 'Open hardware · 2026',
+  },
+  src: 'img/egocapture-teaser-headband.webp',
+}
+
+export const HARDWARE_HEAD = {
+  num: '02',
+  kicker: { en: 'Hardware', zh: '硬件' } satisfies Bi,
+  title: { en: 'A headband you can build.', zh: '可以自己做出来的头环。' } satisfies Bi,
+  aside: {
+    en: 'Egocentric capture needs a camera where the eyes are. Ego-Capture is a wearable rig built from a catalogue stereo module, a printed shell and a phone — with the app, the calibration tools and the CAD published.',
+    zh: '第一人称采集需要把相机放在眼睛的位置。Ego-Capture 用货架上的双目模组、打印外壳和一台手机拼出可穿戴的采集装置；App、标定工具与结构文件都已公开。',
+  } satisfies Bi,
+}
+
+export interface HardwareFact {
+  key: Bi
+  value: Bi
+}
+
+export interface HardwareSpec {
+  label: Bi
+  value: Bi
+}
+
+export interface HardwareRepo {
+  name: string
+  desc: Bi
+  href: string
+}
+
+export interface HardwareKitItem {
+  name: Bi
+  note: Bi
+  tag: Bi
+}
+
+export interface HardwareKitLink {
+  label: Bi
+  href: string
+  size?: string
+  external?: boolean
+}
+
+export interface HardwareKitFile {
+  name: Bi
+  meta: Bi
+  links: HardwareKitLink[]
+}
+
+export const HARDWARE_PAGE = {
+  meta: {
+    kicker: { en: 'AhaData Group — Hardware', zh: 'AhaData Group — 硬件' } satisfies Bi,
+    title: 'Ego-Capture',
+    lede: {
+      en: 'A stereo headband for egocentric capture: two synchronised cameras and an IMU on a printed frame, a phone as the recorder, a Linux desktop for calibration — and everything published.',
+      zh: '一台用于第一人称采集的双目头环：两颗同步相机与一颗 IMU 装在可打印的框架上，手机负责录制，Linux 桌面负责标定——而且全部公开。',
+    } satisfies Bi,
+    meta: { en: 'Open hardware · 2026 · BAAI · AhaData Group', zh: '开源硬件 · 2026 · BAAI · AhaData Group' } satisfies Bi,
+    figure: {
+      src: 'img/egocapture-headband.webp',
+      alt: {
+        en: 'The Ego-Capture headband on a white ground: printed frame, two cameras, head strap and the BAAI mark',
+        zh: '白底上的 Ego-Capture 头环：打印框架、两颗相机、头带与 BAAI 标志',
+      },
+      caption: {
+        en: 'Fig. 01 — The trial build: printed frame, two cameras, one strap',
+        zh: '图 01 — 试装件：打印框架、两颗相机、一条头带',
+      },
+      meta: 'Trial fit · 2026',
+    },
+    actions: [
+      {
+        label: { en: 'Repository', zh: '代码仓库' },
+        href: SITE.egocapture,
+        primary: true,
+        external: true,
+      },
+      {
+        label: { en: 'Calibration tools', zh: '标定工具' },
+        href: SITE.egocaptureCalib,
+        external: true,
+      },
+    ] as CorpusLink[],
+  },
+
+  diagram: {
+    panels: [
+      {
+        num: '01',
+        title: { en: 'Capture', zh: '采集' },
+        value: { en: '2 × 1920 × 1080', zh: '2 × 1920 × 1080' },
+        note: { en: 'MJPEG over UVC', zh: 'MJPEG over UVC' },
+      },
+      {
+        num: '02',
+        title: { en: 'Record', zh: '记录' },
+        value: { en: 'video · IMU · time', zh: '视频 · IMU · 时间' },
+        note: { en: 'one Android session', zh: '一个 Android 会话' },
+      },
+      {
+        num: '03',
+        title: { en: 'Calibrate', zh: '标定' },
+        value: { en: 'camera · imu · joint', zh: '相机 · IMU · 联合' },
+        note: { en: 'Kalibr · AprilGrid 6×6', zh: 'Kalibr · AprilGrid 6×6' },
+      },
+    ],
+    arrows: [
+      { en: 'USB-C · UVC', zh: 'USB-C · UVC' },
+      { en: 'copy the folder', zh: '拷贝目录' },
+    ],
+    caption: {
+      en: 'Fig. 02 — Capture, record, calibrate: the three parts of the rig',
+      zh: '图 02 — 采集、记录、标定：整套装置的三段',
+    },
+    meta: 'USB-C · UVC · Kalibr',
+  },
+
+  concept: {
+    num: '01',
+    kicker: { en: 'Concept', zh: '出发点' } satisfies Bi,
+    title: { en: 'The view is the data.', zh: '视角本身就是数据。' } satisfies Bi,
+    aside: {
+      en: 'A policy learns from what the operator sees — the hands entering the frame, the object being turned, the instant a grasp slips. The sensor has to go where the person looks.',
+      zh: '策略学习的是操作者看到的东西——手进入画面、物体被转过来、抓取打滑的那一瞬。传感器必须长在人看的方向上。',
+    } satisfies Bi,
+    body: [
+      {
+        en: 'A tripod can record a scene, but not the point of view that made the decision. Ego-Capture puts the cameras on the head, so wherever the person turns, the recording turns with them and the hands stay in frame.',
+        zh: '三脚架能记录场景，却记录不到做决定时的那个视角。Ego-Capture 把相机戴在头上：人转向哪里，记录就转向哪里，双手始终在画面里。',
+      },
+      {
+        en: 'Everything else is chosen to be multiplied. The module is a catalogue part, the shell prints on a desktop printer, the recorder is an ordinary Android phone, and calibration runs on a standard Ubuntu desktop. No custom board, no capture box, no per-seat software.',
+        zh: '其余部分都按「可复制」来选：模组是货架上的通用件，外壳用桌面打印机打印，录制端是一台普通 Android 手机，标定在一台标准 Ubuntu 桌面上完成。没有定制板、没有采集盒，也没有按席位收费的软件。',
+      },
+    ] as Bi[],
+    facts: [
+      {
+        key: { en: 'Commodity', zh: '通用件' },
+        value: { en: 'A catalogue UVC stereo module; no custom silicon.', zh: '货架上的 UVC 双目模组，不含定制芯片。' },
+      },
+      {
+        key: { en: 'Printable', zh: '可打印' },
+        value: { en: 'Designed for desktop FDM; STEP and STL published.', zh: '面向桌面 FDM 设计，STEP 与 STL 公开。' },
+      },
+      {
+        key: { en: 'Phone-first', zh: '手机录制' },
+        value: { en: 'Android records the session; the head carries no laptop.', zh: '录制由 Android 完成，头上不需要背一台电脑。' },
+      },
+    ] as HardwareFact[],
+  },
+
+  technical: {
+    num: '02',
+    kicker: { en: 'Technical', zh: '技术' } satisfies Bi,
+    title: { en: 'Two eyes, one clock.', zh: '两只眼睛，同一个时钟。' } satisfies Bi,
+    aside: {
+      en: 'One cable carries both views and the IMU. The phone sees a camera; the desktop sees a calibration problem.',
+      zh: '一根线同时传输两路画面与 IMU。手机看到的是一台相机，桌面端看到的是一个标定问题。',
+    } satisfies Bi,
+    body: [
+      {
+        en: 'The module exposes a 3840 × 1080 MJPEG stream over UVC — 1920 × 1080 per eye — and the IMU is read through the UVC extension unit, so the recorder sees a camera rather than a driver.',
+        zh: '模组通过 UVC 输出 3840 × 1080 的 MJPEG 视频——左右各 1920 × 1080；IMU 经 UVC 扩展单元读取，录制端看到的是一台相机，而不是一个驱动。',
+      },
+      {
+        en: 'Each take is written as one session folder: left and right video, IMU samples, timestamps and metadata, named by task and device. Copy the folder off the phone and the recording is complete.',
+        zh: '每次录制写成一个会话目录：左右视频、IMU 采样、时间戳与元数据，按任务和设备编号命名。把目录从手机拷出来，记录就是完整的。',
+      },
+      {
+        en: 'Calibration runs on Ubuntu. A bundled Kalibr image solves stereo geometry, IMU noise and the camera–IMU transform from an AprilGrid target, and writes the YAML and the report beside the raw data.',
+        zh: '标定在 Ubuntu 上完成：随包的 Kalibr 镜像用一块 AprilGrid 标定板解出双目几何、IMU 噪声与相机–IMU 联合变换，并把 YAML 与报告写在原始数据旁边。',
+      },
+    ] as Bi[],
+    specs: [
+      {
+        label: { en: 'Imaging', zh: '成像' },
+        value: { en: '3840 × 1080 MJPEG · 2 × 1920 × 1080', zh: '3840 × 1080 MJPEG · 左右各 1920 × 1080' },
+      },
+      {
+        label: { en: 'Interface', zh: '接口' },
+        value: { en: 'USB-C · UVC; IMU via the extension unit', zh: 'USB-C · UVC；IMU 经扩展单元读取' },
+      },
+      {
+        label: { en: 'Recorder', zh: '录制端' },
+        value: { en: 'Android 12+ · arm64-v8a · USB host / OTG', zh: 'Android 12+ · arm64-v8a · USB Host / OTG' },
+      },
+      {
+        label: { en: 'Calibration', zh: '标定' },
+        value: { en: 'Ubuntu 22.04 / 24.04 · x86_64 · AprilGrid 6×6', zh: 'Ubuntu 22.04 / 24.04 · x86_64 · AprilGrid 6×6' },
+      },
+      {
+        label: { en: 'Shell', zh: '外壳' },
+        value: { en: '3D-printed · STEP + STL · two fit-trial versions', zh: '3D 打印 · STEP + STL · 两版试装结构' },
+      },
+      {
+        label: { en: 'Published', zh: '公开内容' },
+        value: { en: 'App source · calibration tools · CAD · targets · notes', zh: 'App 源码 · 标定工具 · 结构 · 标定板 · 说明' },
+      },
+    ] as HardwareSpec[],
+  },
+
+  open: {
+    num: '03',
+    kicker: { en: 'Open', zh: '社区' } satisfies Bi,
+    title: { en: 'Published, not packaged.', zh: '公开，而不是封成一个黑盒。' } satisfies Bi,
+    aside: {
+      en: 'Nothing here depends on a part you cannot buy, print or inspect.',
+      zh: '这里没有任何一环依赖你买不到、打印不了或无法检查的东西。',
+    } satisfies Bi,
+    body: [
+      {
+        en: 'The app, the calibration tools, both shell geometries, the target PDFs and the operating notes live in the repositories. The hardware is a module you can order and a case you can print; the software is there to be read, changed and rebuilt.',
+        zh: 'App、标定工具、两版外壳、标定板 PDF 与操作说明都在仓库里。硬件是一个可以下单的模组加一个可以打印的外壳；软件则等着被阅读、修改和重新构建。',
+      },
+      {
+        en: 'Both shells are still trial fits — a flat case and a 25° tilted ring — and they will keep changing as units are worn. If you print one, the fit notes are the useful contribution.',
+        zh: '两版外壳都还在试装——一个是平壳，一个是 25° 倾角环——随着佩戴反馈还会继续调整。如果你打印了一版，磨合记录就是最有用的贡献。',
+      },
+    ] as Bi[],
+    repos: [
+      {
+        name: 'Ego-Capture',
+        desc: { en: 'Capture app, hardware notes, targets and documentation.', zh: '采集 App、硬件说明、标定板与文档。' },
+        href: SITE.egocapture,
+      },
+      {
+        name: 'Ego-Calib-Tools',
+        desc: { en: 'The calibration application and its source.', zh: '标定程序及其源码。' },
+        href: SITE.egocaptureCalib,
+      },
+      {
+        name: 'Releases',
+        desc: { en: 'The phone app and the Linux installer, as pre-releases.', zh: '手机 App 与 Linux 安装包的预发布版本。' },
+        href: SITE.egocaptureReleases,
+      },
+      {
+        name: 'AprilGrid targets',
+        desc: { en: '6×6 targets as PDF and YAML, in two board sizes.', zh: '两种板型的 6×6 标定板 PDF 与 YAML。' },
+        href: SITE.egocaptureTargets,
+      },
+    ] as HardwareRepo[],
+    cta: {
+      primary: { en: 'Build one', zh: '自己装一台' },
+      secondary: { en: 'Read the notes', zh: '看操作说明' },
+      primaryHref: SITE.egocapture,
+      secondaryHref: SITE.egocaptureDocs,
+    },
+
+    photo: {
+      alt: {
+        en: 'The opened Ego-Capture trial build: printed shell, two camera modules, the mainboard and two ribbon cables',
+        zh: '打开的 Ego-Capture 试装件：打印外壳、两颗相机模组、主板与两条排线',
+      },
+      caption: {
+        en: 'Fig. 03 — The shell open: two camera modules, one board, two ribbon cables',
+        zh: '图 03 — 打开的外壳：两颗相机模组、一块主板、两条排线',
+      },
+      meta: 'Trial fit · 2026',
+      src: 'img/egocapture-open.webp',
+    },
+  },
+
+  kit: {
+    num: '04',
+    kicker: { en: 'Kit', zh: '套件' } satisfies Bi,
+    title: { en: 'The parts, and the files.', zh: '零件清单，和能带走的文件。' } satisfies Bi,
+    aside: {
+      en: 'One catalogue module, one printed frame, one phone. What is left is a shopping list and a handful of files.',
+      zh: '一个货架模组、一个打印框架、一台手机；剩下的是一张清单和几个文件。',
+    } satisfies Bi,
+    hardwareLabel: { en: 'Hardware', zh: '硬件' } satisfies Bi,
+    filesLabel: { en: 'Files', zh: '文件' } satisfies Bi,
+    hardware: [
+      {
+        name: { en: 'Stereo module', zh: '双目模组' },
+        note: { en: '2UQ2-class UVC camera; 3840 × 1080, IMU on the board', zh: '2UQ2 级 UVC 相机；3840 × 1080，主板带 IMU' },
+        tag: { en: 'Catalogue', zh: '采购' },
+      },
+      {
+        name: { en: 'Ribbon cables', zh: '排线' },
+        note: { en: 'Two matched cables with locks', zh: '两条带锁扣的配套排线' },
+        tag: { en: 'With the module', zh: '随模组' },
+      },
+      {
+        name: { en: 'Printed frame', zh: '打印框架' },
+        note: { en: 'Flat 1116 case or 25° ring; both trial fits', zh: '平壳 1116 版或 25° 环形版，两版都在试装' },
+        tag: { en: '3D print', zh: '3D 打印' },
+      },
+      {
+        name: { en: 'Strap and mount', zh: '头带与固定件' },
+        note: { en: 'Head strap, tongue and screws', zh: '头带、舌片与螺丝' },
+        tag: { en: 'Off the shelf', zh: '现成件' },
+      },
+      {
+        name: { en: 'USB-C cable', zh: 'USB-C 线' },
+        note: { en: 'Data-capable; OTG on the phone side', zh: '可传输数据；手机端需支持 OTG' },
+        tag: { en: 'Off the shelf', zh: '现成件' },
+      },
+      {
+        name: { en: 'Phone', zh: '手机' },
+        note: { en: 'Android 12+, arm64-v8a, USB host', zh: 'Android 12+、arm64-v8a、USB Host' },
+        tag: { en: 'You may have one', zh: '手边就有' },
+      },
+      {
+        name: { en: 'AprilGrid target', zh: 'AprilGrid 标定板' },
+        note: { en: 'A4 or 700 mm, printed at 100%', zh: 'A4 或 700 mm，按 100% 打印' },
+        tag: { en: 'Print', zh: '打印' },
+      },
+    ] as HardwareKitItem[],
+    files: [
+      {
+        name: { en: 'AprilGrid — A4', zh: 'AprilGrid — A4' },
+        meta: { en: '25 mm tag edge · 100% print', zh: '标签黑框 25 mm · 按 100% 打印' },
+        links: [
+          { label: { en: 'PDF', zh: 'PDF' }, href: 'downloads/ego-capture/april_6x6_25mm_A4.pdf', size: '25 KB' },
+          { label: { en: 'YAML', zh: 'YAML' }, href: 'downloads/ego-capture/april_6x6_25mm_A4.yaml', size: '0.2 KB' },
+        ],
+      },
+      {
+        name: { en: 'AprilGrid — 700 mm', zh: 'AprilGrid — 700 mm' },
+        meta: { en: '88 mm tag edge · 100% print', zh: '标签黑框 88 mm · 按 100% 打印' },
+        links: [
+          { label: { en: 'PDF', zh: 'PDF' }, href: 'downloads/ego-capture/april_6x6_88mm_full.pdf', size: '26 KB' },
+          { label: { en: 'YAML', zh: 'YAML' }, href: 'downloads/ego-capture/april_6x6_88mm.yaml', size: '0.2 KB' },
+        ],
+      },
+      {
+        name: { en: 'Both targets', zh: '两版标定板' },
+        meta: { en: 'PDF and YAML in one archive', zh: 'PDF 与 YAML 打包' },
+        links: [{ label: { en: 'ZIP', zh: 'ZIP' }, href: 'downloads/ego-capture/april_6x6_4x4.zip', size: '40 KB' }],
+      },
+      {
+        name: { en: 'Calibration tool', zh: '标定工具' },
+        meta: { en: 'Ubuntu 22.04 / 24.04 · camera.zip', zh: 'Ubuntu 22.04 / 24.04 · camera.zip' },
+        links: [{ label: { en: 'Release', zh: '发布页' }, href: SITE.egocalibRelease, external: true }],
+      },
+      {
+        name: { en: 'Capture app', zh: '采集 App' },
+        meta: { en: 'Android 12+ · APK pre-release', zh: 'Android 12+ · APK 预发布' },
+        links: [{ label: { en: 'Releases', zh: '发布页' }, href: SITE.egocaptureReleases, external: true }],
+      },
+    ] as HardwareKitFile[],
+    note: {
+      en: 'Shell files — STEP and STL for both trial geometries — are distributed with the kit; both versions are still being fitted.',
+      zh: '外壳文件（两版 STEP / STL）随套件发布；两版结构仍在试装。',
+    },
+  },
 }

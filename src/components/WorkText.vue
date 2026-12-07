@@ -1,30 +1,38 @@
 <script setup lang="ts">
-import type { CorpusBase } from '@/content'
+/**
+ * The copy half of a work row.
+ *
+ * A work is a corpus or a piece of hardware; both answer the same questions —
+ * what it is, three numbers, and where to go next — so the research page can
+ * print them with one component and one grid.
+ */
+import type { WorkCopy } from '@/content'
 import { useI18n } from '@/composables/useI18n'
+import { sitePath } from '@/composables/useSitePath'
 
-defineProps<{ corpus: CorpusBase }>()
+defineProps<{ work: WorkCopy }>()
 const { t } = useI18n()
 </script>
 
 <template>
-  <div class="corpus__text">
-    <p class="corpus__kicker">{{ t(corpus.kicker) }}</p>
-    <h3 class="corpus__name">{{ corpus.name }}</h3>
-    <p class="corpus__lede">{{ t(corpus.lede) }}</p>
+  <div class="work__text">
+    <p class="work__kicker">{{ t(work.kicker) }}</p>
+    <h3 class="work__name">{{ work.name }}</h3>
+    <p class="work__lede">{{ t(work.lede) }}</p>
 
-    <dl class="corpus__stats">
-      <div v-for="stat in corpus.stats" :key="stat.value" class="corpus__stat">
+    <dl class="work__stats">
+      <div v-for="stat in work.stats" :key="stat.value" class="work__stat">
         <dt>{{ t(stat.label) }}</dt>
         <dd>{{ stat.value }}</dd>
       </div>
     </dl>
 
-    <div class="corpus__links">
-      <template v-for="link in corpus.links" :key="link.href">
+    <div class="work__links">
+      <template v-for="link in work.links" :key="link.href">
         <a
           v-if="link.primary"
           class="btn btn--sm btn--primary"
-          :href="link.href"
+          :href="link.external ? link.href : sitePath(link.href)"
           :target="link.external ? '_blank' : undefined"
           :rel="link.external ? 'noopener noreferrer' : undefined"
         >
@@ -33,7 +41,7 @@ const { t } = useI18n()
         <a
           v-else
           class="tlink"
-          :href="link.href"
+          :href="link.external ? link.href : sitePath(link.href)"
           :target="link.external ? '_blank' : undefined"
           :rel="link.external ? 'noopener noreferrer' : undefined"
         >
@@ -45,7 +53,7 @@ const { t } = useI18n()
 </template>
 
 <style scoped>
-.corpus__kicker {
+.work__kicker {
   font-family: var(--ff-mono);
   font-size: 0.62rem;
   letter-spacing: 0.18em;
@@ -53,7 +61,7 @@ const { t } = useI18n()
   color: var(--ink-mute);
 }
 
-.corpus__name {
+.work__name {
   margin-top: 0.6rem;
   font-family: var(--ff-display);
   font-size: clamp(1.9rem, 1.5rem + 1.3vw, 2.5rem);
@@ -63,7 +71,7 @@ const { t } = useI18n()
   color: var(--ink);
 }
 
-.corpus__lede {
+.work__lede {
   margin-top: 1.1rem;
   max-width: 30rem;
   font-size: 0.95rem;
@@ -71,14 +79,14 @@ const { t } = useI18n()
   color: var(--ink-soft);
 }
 
-.corpus__stats {
+.work__stats {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem 2rem;
   margin-top: 1.6rem;
 }
 
-.corpus__stat dt {
+.work__stat dt {
   font-family: var(--ff-mono);
   font-size: 0.56rem;
   letter-spacing: 0.13em;
@@ -86,7 +94,7 @@ const { t } = useI18n()
   color: var(--ink-mute);
 }
 
-.corpus__stat dd {
+.work__stat dd {
   margin: 0.2rem 0 0;
   font-size: 1.2rem;
   font-weight: 400;
@@ -95,7 +103,7 @@ const { t } = useI18n()
   font-variant-numeric: tabular-nums;
 }
 
-.corpus__links {
+.work__links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -104,7 +112,7 @@ const { t } = useI18n()
 }
 
 @media (max-width: 640px) {
-  .corpus__stats {
+  .work__stats {
     gap: 0.9rem 1.5rem;
   }
 }

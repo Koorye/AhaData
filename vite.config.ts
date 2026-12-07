@@ -25,6 +25,7 @@ export default defineConfig({
         research: page('./research.html'),
         member: page('./member.html'),
         partners: page('./partners.html'),
+        hardware: page('./hardware/ego-capture.html'),
       },
     },
   },
